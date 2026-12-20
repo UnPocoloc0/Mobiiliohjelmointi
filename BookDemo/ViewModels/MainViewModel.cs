@@ -49,35 +49,12 @@ public partial class MainViewModel : ObservableObject
         }
         finally
         {
-            isLoading = false;
+            IsLoading = false;
+  
         }
 
     }
 
-    //public MainViewModel()
-    //{
-    //    Books.Add(new Book
-    //    {
-    //        Id = 1,
-    //        Title = "Testikirja",
-    //        Author = "Testikirjailija",
-    //        Description = "Ensimmäinen ViewModelista näytettävä kirja"
-    //    });
-    //}
-
-    //[RelayCommand]
-    //private void AddTestBook()
-    //{
-    //    int nextId = Books.Count + 1;
-
-    //    Books.Add(new Book
-    //    {
-    //        Id = nextId,
-    //        Title = $"Testikirja {nextId}",
-    //        Author = "Testikirjailija",
-    //        Description = "RelayCommand-komennolla lisätty kirja"
-    //    });
-    //}
 
     [RelayCommand]
     private async Task GoToAddBookAsync()
