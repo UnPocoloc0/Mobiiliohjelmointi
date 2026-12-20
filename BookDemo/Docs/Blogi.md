@@ -238,3 +238,85 @@ Taustalla Visual Studio tallentaa tämän automaattisesti Unified Settings
 silti muokkaa käsin (esim. värejä säätäessä), muista välttää
 ylimääräisiä pilkkuja (trailing comma) lohkojen lopussa.
 
+
+Työpaja 4: Palvelut, asynkroninen lataus ja ActivityIndicator
+
+==============================================================
+
+
+
+Työpaja 4:ssä siirrettiin kirjojen lataaminen omaan palveluluokkaan
+
+(BookService) ja toteutettiin asynkroninen lataus (LoadBooksAsync)
+
+tilaviestien ja latausindikaattorin (ActivityIndicator) kera.
+
+
+
+Keskeiset käsitteet
+
+-------------------
+
+* Palveluluokka (BookService): Erottaa datan hakemisen ViewModelista.
+
+  MainViewModel kutsuu vain await bookService.LoadBooksAsync().
+
+* Deployaus (Deployment): Ohjelmiston kääntäminen ja siirtäminen
+
+  kehityskoneelta kohdeympäristöön (esim. puhelimeen, emulaattoriin
+
+  tai palvelimelle), tyypillisesti optimoidussa Release-tilassa.
+
+* Latausindikaattori (ActivityIndicator): XAML-komponentti, jonka
+
+  IsRunning- ja IsVisible-ominaisuudet sidotaan IsLoading-tilaan.
+
+
+
+Tärkein kantapääoppi: isLoading vs. IsLoading
+
+---------------------------------------------
+
+Sovellus latasi kirjat onnistuneesti ("Ladattu 6 kirjaa"), mutta
+
+ActivityIndicator jäi pyörimään ruudulle ikuisesti.
+
+
+
+Syy: finally-lohkossa asetettiin vahingossa yksityisen kentän arvo
+
+pienellä alkukirjaimella (isLoading = false;), eikä
+
+CommunityToolkit.Mvvm:n generoiman julkisen ominaisuuden arvoa isolla
+
+alkukirjaimella (IsLoading = false;).
+
+
+
+* isLoading (pienellä): Pelkkä luokan sisäinen muuttuja. Kun sen arvo
+
+  muuttuu, käyttöliittymä ei saa siitä mitään ilmoitusta.
+
+* IsLoading (isolla): Generoitu julkinen ominaisuus, joka laukaisee
+
+  OnPropertyChanged-ilmoituksen ja käskee XAML:n piilottaa
+
+  latausindikaattorin.
+
+
+
+    finally
+
+    {
+
+        IsLoading = false; // Oikein: ilmoittaa myös UI:lle!
+
+    }
+
+
+
+Muistisääntö: Myös ViewModelin sisällä tulee aina lukea ja muuttaa
+
+isolla alkavaa generoitua ominaisuutta (IsLoading, StatusMessage), ei
+
+koskaan pientä private-kenttää.
