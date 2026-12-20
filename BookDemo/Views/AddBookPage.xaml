@@ -17,7 +17,7 @@
         <Label
             Text="Tämän näkymän toiminnallisuus toteutetaan myöhemmässä työpajassa" />
         <Entry Placeholder="Kirjan nimi" />
-            <Entry Placeholder="Kirjoittaja" />
+        <Entry Placeholder="Kirjoittaja" />
 
 
     </VerticalStackLayout>
