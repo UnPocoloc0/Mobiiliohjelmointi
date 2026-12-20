@@ -5,20 +5,34 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Lisää kirja">
 
-    <VerticalStackLayout
-        Padding="20"
-        Spacing="16">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
 
-        <Label
+            <Label
             Text="Lisää kirja"
             FontSize="28"
             FontAttributes="Bold" />
+            
+            
+         
+            <Entry Placeholder="Kirjan nimi" 
+                   Text="{Binding Title}"/>
+            
+            <Entry Placeholder="Kirjoittaja"
+                   Text="{Binding Author}"/>
 
-        <Label
-            Text="Tämän näkymän toiminnallisuus toteutetaan myöhemmässä työpajassa" />
-        <Entry Placeholder="Kirjan nimi" />
-        <Entry Placeholder="Kirjoittaja" />
+            <Editor Placeholder="Kuvaus"
+                    Text="{Binding Description}"
+                    AutoSize="TextChanges"
+                    HeightRequest="120" />
+          
+            
+            <Label Text="Tallennustoiminto lisätään myöhemmässä työpajassa"
+                   FontSize="13" />
 
 
-    </VerticalStackLayout>
+        </VerticalStackLayout>
+
+    </ScrollView>
+
 </ContentPage>
