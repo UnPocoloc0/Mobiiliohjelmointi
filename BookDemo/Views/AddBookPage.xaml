@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BookDemo.Views.AddBookPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Lisää kirja">
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="16">
+
+        <Label
+            Text="Lisää kirja"
+            FontSize="28"
+            FontAttributes="Bold" />
+
+        <Label
+            Text="Tämän näkymän toiminnallisuus toteutetaan myöhemmässä työpajassa" />
+        <Entry Placeholder="Kirjan nimi" />
+            <Entry Placeholder="Kirjoittaja" />
+
+
+    </VerticalStackLayout>
+</ContentPage>
