@@ -30,6 +30,9 @@
             <Label Text="Tallennustoiminto lisätään myöhemmässä työpajassa"
                    FontSize="13" />
 
+            <Button Text="Peruuta"
+                    Command="{Binding CancelCommand}" />
+
 
         </VerticalStackLayout>
 

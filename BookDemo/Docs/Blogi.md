@@ -221,27 +221,6 @@ Pikanäppäin- ja työskentelypoimintoja
 
 * Kaikkien tiedostojen tallennus: Ctrl + Shift + S.
 
-## Oman Git-terminaaliprofiilin luonti VS 2026:ssa
-
-Visual Studio 2026 tallentaa asetukset VS Coden tapaan JSON-tiedostoon
-(Unified Settings). Terminaalin alasvetovalikkoon saa oman profiilin
-lisäämällä uuden olion "environment.terminal.profiles"-taulukkoon.
-
-Kopioi olemassa oleva "Developer PowerShell"-lohko ja muuta sen
-displayName-arvoksi esimerkiksi "Git":
-
-  {
-    "displayName": "Git",
-    "location": "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
-    "arguments": "-NoExit -Command \"& { Import-Module ... }\""
-  }
-
-Muistilista JSON-tiedoston muokkaukseen:
-* Varmista, ettei viimeisen profiililohkon perään jää ylimääräistä
-  pilkkua (trailing comma). Yksi pilkku kaataa asetusten jäsentämisen.
-* Tallenna tiedosto (Ctrl + S) ja tarkista, ettei editori näytä
-  punaisia virhealleviivauksia.
-* Uusi "Git"-profiili ilmestyy heti terminaalin alasvetovalikkoon.
 
 ## Oman Git-terminaaliprofiilin luonti VS 2026:ssa
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    
+<ContentPage 
+        x:Class="BookDemo.Views.AboutPage"
+        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        Title="Tietoja">
+    
+    
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Label 
+            Text="Tietoja sovelluksesta"
+            FontSize="28"
+            FontAttributes="Bold" />
+        <Label Text="Tämä kirjalistasovellus rakennetaan .NET Maui:lla" />
+
+            <Label Text="Navigointi toteutetaan Shell Routingin avulla" />
+    </VerticalStackLayout>
+</ContentPage>

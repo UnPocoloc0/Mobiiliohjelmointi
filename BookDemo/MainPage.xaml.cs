@@ -1,13 +1,10 @@
-﻿// `using ...Views` tarvitaan, koska AddBookPage sijaitsee Views-kansiossa.
-using BookDemo.Views;
-// `using ...ViewModels` tuo MainViewModel-luokan tämän tiedoston käyttöön.
+﻿// `using ...ViewModels` tuo MainViewModel-luokan tämän tiedoston käyttöön.
 using BookDemo.ViewModels;
 
 namespace BookDemo;
 
 public partial class MainPage : ContentPage
 {
-
 
 	public MainPage()
 	{
@@ -18,8 +15,4 @@ public partial class MainPage : ContentPage
         BindingContext = new MainViewModel();
 	}
 
-	private async void OnAddBookClicked(object sender, EventArgs e)
-	{
-		await Shell.Current.GoToAsync(nameof(AddBookPage));
-	}
 }

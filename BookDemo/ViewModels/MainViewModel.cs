@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using BookDemo.Models;
+using BookDemo.Views;
 
 namespace BookDemo.ViewModels;
 
@@ -37,6 +38,17 @@ public partial class MainViewModel : ObservableObject
         });
     }
 
+    [RelayCommand]
+    private async Task GoToAddBookAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(AddBookPage));
+    }
+
+    [RelayCommand]
+    private async Task GoToAboutAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(AboutPage));
+    }
 
 }
 

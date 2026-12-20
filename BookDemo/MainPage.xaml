@@ -7,7 +7,7 @@
 
     <Grid
         Padding="20"
-        RowDefinitions="Auto,*,Auto, Auto"
+        RowDefinitions="Auto,*,Auto, Auto, Auto"
         RowSpacing="12">
 
 
@@ -43,7 +43,12 @@
 
             <Button Grid.Row="3"
                     Text="Lisää kirja"
-                    Clicked="OnAddBookClicked" />
+                    Command="{Binding GoToAddBookCommand}" />
+
+        <Button Grid.Row="4"
+                    Text="Tietoja"
+                    Command="{Binding GoToAboutCommand}" />
+
 
     </Grid>
 </ContentPage>

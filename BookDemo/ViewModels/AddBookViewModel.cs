@@ -1,4 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
 namespace BookDemo.ViewModels;
 
 
@@ -12,6 +14,12 @@ public partial class AddBookViewModel : ObservableObject
 
     [ObservableProperty]
     private string description = string.Empty;
+
+    [RelayCommand]
+    private async Task CancelAsync()
+    {
+        await Shell.Current.GoToAsync("..");
+    }
 
 }
 
