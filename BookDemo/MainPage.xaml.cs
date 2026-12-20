@@ -5,14 +5,24 @@ namespace BookDemo;
 
 public partial class MainPage : ContentPage
 {
+	private readonly MainViewModel viewModel;
 
 	public MainPage()
 	{
 
 		InitializeComponent();
-        /*`BindingContext = new MainViewModel();` määrittää olion, josta MainPagen `{Binding ...}`-lausekkeet
+		viewModel = new MainViewModel();
+		BindingContext = viewModel;
+		/*`BindingContext = new MainViewModel();` määrittää olion, josta MainPagen `{Binding ...}`-lausekkeet
 			etsivät tietonsa.*/
-        BindingContext = new MainViewModel();
+		//BindingContext = new MainViewModel();
 	}
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+		if (viewModel.Books.Count == 0)
+			viewModel.LoadBooksCommand.Execute(null);
+    }
 
 }
