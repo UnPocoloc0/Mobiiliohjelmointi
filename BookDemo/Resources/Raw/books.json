@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "title": "Sinuhe egyptiläinen",
+    "author": "Mika Waltari",
+    "description": "Historiallinen romaani"
+  },
+  {
+    "id": 2,
+    "title": "Tuntematon sotilas",
+    "author": "Väinö Linna",
+    "description": "Romaani jatkosodasta."
+  },
+  {
+    "id": 3,
+    "title": "Seitsemän veljestä",
+    "author": "Aleksis Kivi",
+    "description": "Suomalaisen kirjallisuuden klassikko."
+  },
+  {
+    "id": 4,
+    "title": "Puhdistus",
+    "author": "Sofi Oksanen",
+    "description": "Romaani historiasta, vallasta ja selviytymisestä."
+  },
+  {
+    "id": 5,
+    "title": "Jäniksen vuosi",
+    "author": "Arto Paasilinna",
+    "description": "Romaani irtiotosta ja matkasta."
+  }
+]
+
