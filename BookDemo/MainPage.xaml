@@ -7,11 +7,11 @@
 
     <Grid
         Padding="20"
-        RowDefinitions="Auto,*,Auto, Auto, Auto"
+        RowDefinitions="Auto,Auto,*,Auto, Auto, Auto"
         RowSpacing="10">
 
 
-        <Label
+        <Label Grid.Row="0"
             Text="{Binding PageTitle}"
             FontSize="28"
             FontAttributes="Bold" />
@@ -19,6 +19,8 @@
         <VerticalStackLayout Grid.Row="1" Spacing="4">
             <Label Text="{Binding StatusMessage}"
                    FontSize="13" />
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoaading}" />
 
         </VerticalStackLayout>
 
@@ -38,21 +40,20 @@
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>
-            </CollectionView.ItemTemplate>   
-                
+            </CollectionView.ItemTemplate>                   
         </CollectionView>
 
 
         <Button Grid.Row="3"
-        Text="Päivitä lista"      
-        Command="{Binding AddTestBookCommand}" />
+                Text="Päivitä lista"      
+                Command="{Binding LoadBooksCommand}" />
 
         <Button Grid.Row="4"
                 Text="Lisää kirja"
                 Command="{Binding GoToAddBookCommand}" />
 
         <Button Grid.Row="5"
-                    Text="Tietoja"
+                Text="Tietoja"
                 Command="{Binding GoToAboutCommand}" />
 
     </Grid>
