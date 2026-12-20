@@ -17,7 +17,7 @@ public class BookService
             json,
             new JsonSerializerOptions
             {
-                PrpertyNameCaseInsensitive = true
+                PropertyNameCaseInsensitive = true
             }) ?? new List<Book>(); 
     }
 }
