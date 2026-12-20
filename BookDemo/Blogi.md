@@ -48,3 +48,24 @@
 * **Ratkaisu 2:** Päivitettiin `x:Class="BookDemo.Views.AddBookPage"` ja
   varmistettiin, että C#-luokan `namespace` on `BookDemo.Views;` sekä
   `AddBookPage.xaml`:n *Build Action* on `MauiXaml`.
+
+  ## 4. Ajoikkuna vs. puhelimen esikatselu (Windows & Android)
+* **Ongelma:** Luennon esikatselussa näkyi puhelinnäkymä, mutta omalla
+  koneella sovellus aukesi Windows-ikkunaan (ja terminaaliin).
+* **Syy:** Visual Studion käynnistyskohteena oli `Windows Machine`, joka
+  ajaa sovelluksen natiivina Windows-työpöytäsovelluksena Android-
+  emulaattorin sijasta.
+* **Ratkaisu (kehitysaikainen):** Pidetään `Windows Machine` käytössä
+  nopean käynnistyksen takia, mutta vedetään ikkuna kapeaan
+  puhelimen kuvasuhteeseen, jolloin `Grid`- ja `VerticalStackLayout`-
+  asettelujen skaalautuminen nähdään heti.
+* **Ratkaisu (varsinainen mobiilitestaus):** Raskaan emulaattorin
+  sijasta lopullinen testaus tehdään suoraan USB-kaapelilla kytketyllä
+  **Nothing Phone (3a) Pro** -puhelimella (`Android Local Devices`).
+* **Oivallus / muistilista Android-testiin:**
+  * Sama `FileSystem.AppDataDirectory` toimii molemmilla alustoilla
+    ilman koodimuutoksia.
+  * Tarkista puhelimella erikseen Androidin *Takaisin*-painike/ele,
+    virtuaalinäppäimistön kanssa skrollaus (`ScrollView`) sekä
+    tiedon pysyvyys sovelluksen sulkemisen ja uudelleenkäynnistyksen
+    jälkeen.

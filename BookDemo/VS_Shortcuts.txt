@@ -1,0 +1,110 @@
+﻿VISUAL STUDIO 2026 - PIKANAPPAIMET (Oletusasettelu: General / C#)
+================================================================================
+
+1. YLEISET & IKKUNOIDEN HALLINTA
+--------------------------------------------------------------------------------
+Ctrl+Q               Feature Search (hae komentoa, asetusta tai tiedostoa)
+Ctrl+S               Tallenna nykyinen tiedosto
+Ctrl+Shift+S         Tallenna kaikki tiedostot (Save All)
+Ctrl+O               Avaa tiedosto
+Ctrl+Shift+O         Avaa projekti / Solution
+Ctrl+N               Luo uusi tiedosto
+Ctrl+Shift+N         Luo uusi projekti
+Ctrl+Shift+A         Lisaa uusi kohde projektiin (Add New Item)
+Ctrl+F4              Sulje aktiivinen valilehti (tiedosto)
+Ctrl+Tab             Vaihda avoimien tiedostojen ja ikkunoiden valilla
+Alt+Enter            Avaa valitun tiedoston/elementin Properties
+Ctrl+Alt+L           Avaa / kohdista Solution Explorer
+Ctrl+\, E            Avaa Error List
+Ctrl+Alt+O           Avaa Output-ikkuna
+Ctrl+'               Avaa / kohdista integroitu Developer PowerShell
+Shift+Alt+Enter      Koko nayton kooditila (Full Screen) paalle / pois
+Ctrl+Shift+L         Sulje kaikki valilehdet paitsi aktiivinen
+F4                   Nayta Properties-ikkuna
+
+2. NAVIGOINTI & HAKU (Tarkeimmat lihasmuistiin)
+--------------------------------------------------------------------------------
+Ctrl+T / Ctrl+,      Go to All (tiedostot, luokat, metodit, jasenet)
+Ctrl+Shift+T         Go to File (vain tiedostonimet)
+Ctrl+1, T            Go to Type (luokat, rajapinnat, tietueet)
+Ctrl+1, M            Go to Member (metodit, ominaisuudet, kentat)
+Ctrl+F               Etsi nykyisesta tiedostosta (Quick Find)
+Ctrl+H               Etsi ja korvaa nykyisessa tiedostossa (Quick Replace)
+Ctrl+Shift+F         Etsi koko projektista / Solutionista (Find in Files)
+Ctrl+Shift+H         Etsi ja korvaa koko Solutionissa (Replace in Files)
+Ctrl+G               Hyppaa rivinumeroon (Go to Line)
+F12                  Go to Definition (siirry maarittelyyn)
+Alt+F12              Peek Definition (kurkista maarittelyyn samassa ikkunassa)
+Ctrl+F12             Go to Implementation (siirry toteutukseen)
+Shift+F12            Find All References (etsi kaikki viittaukset koodissa)
+Ctrl+-               Siirry taaksepain navigointihistoriassa
+Ctrl+Shift+-         Siirry eteenpain navigointihistoriassa
+Ctrl+]               Hyppaa vastaavaan sulkeeseen ({, }, (, ))
+F8 / Shift+F8        Seuraava / edellinen virhe tai hakutulos listassa
+Ctrl+PgDn / PgUp     Siirry tiedoston loppuun / alkuun nakyvalla alueella
+F7 / Shift+F7        Vaihda View Code (.cs) ja View Designer/XAML valilla
+
+3. KOODIN KIRJOITTAMINEN, EDITOINTI & MONIKURSORI
+--------------------------------------------------------------------------------
+Ctrl+Space           Pakota perinteinen IntelliSense-ehdotuslista nakyviin
+Ctrl+Shift+Space     Nayta metodin parametrien tiedot (Parameter Info)
+Ctrl+Enter           Lisaa tyhja rivi nykyisen rivin ylapuolelle
+Ctrl+Shift+Enter     Lisaa tyhja rivi nykyisen rivin alapuolelle
+Ctrl+L               Leikkaa koko rivi leikepoydalle (Cut Line)
+Ctrl+Shift+L         Poista koko rivi (Delete Line, ei leikepoydalle)
+Ctrl+C (ei valintaa) Kopioi koko nykyinen rivi
+Alt+Ylos / Alt+Alas  Siirra nykyista rivia tai lohkoa ylos / alas
+Ctrl+D               Monista nykyinen rivi tai valinta (Duplicate Line)
+Ctrl+K, Ctrl+C       Kommentoi valitut rivit
+Ctrl+K, Ctrl+U       Poista kommentointi valituilta riveilta
+Ctrl+K, Ctrl+/       Kytke rivikommentti paalle / pois
+Ctrl+Shift+/         Kytke lohkokommentti paalle / pois
+Ctrl+K, Ctrl+D       Format Document (muotoile ja sisenna koko tiedosto)
+Ctrl+K, Ctrl+F       Format Selection (muotoile vain valittu alue)
+Ctrl+R, Ctrl+G       Remove and Sort Usings (siivoa turhat using-rivit)
+Ctrl+U               Muuta valinta pieniksi kirjaimiksi (lowercase)
+Ctrl+Shift+U         Muuta valinta isoiksi kirjaimiksi (UPPERCASE)
+Ctrl+Shift+V         Selaa leikepoydan historiaa (Clipboard Ring)
+Ctrl+Alt+Click       Lisaa uusi kursori klikattuun kohtaan (Multi-caret)
+Shift+Alt+.          Valitse seuraava samanlainen sana
+Shift+Alt+;          Valitse kaikki samanlaiset sanat tiedostossa
+Shift+Alt+Nuolet     Suorakulmainen valinta (Box Selection)
+Ctrl+W               Laajenna valintaa loogisesti (sana -> lauseke -> lohko)
+
+4. REFAKTOROINTI & QUICK ACTIONS (Lampukuvake)
+--------------------------------------------------------------------------------
+Ctrl+.               Quick Actions & Refactorings (using, korjaukset ym.)
+Ctrl+R, Ctrl+R       Rename (nimea muuttuja/metodi/luokka uudelleen)
+Ctrl+R, Ctrl+M       Extract Method (irrota koodi omaksi metodikseen)
+Ctrl+R, Ctrl+I       Extract Interface (luo rajapinta luokan perusteella)
+Ctrl+R, Ctrl+V       Introduce Local Variable (tallenna lauseke muuttujaan)
+Ctrl+K, Ctrl+S       Surround With (try/catch, if, foreach, #region)
+Ctrl+K, Ctrl+X       Insert Snippet (prop, ctor, cw ym.)
+
+5. KAANTAMINEN (BUILD) & AJAMINEN
+--------------------------------------------------------------------------------
+Ctrl+Shift+B         Build Solution (kaanna koko ratkaisu)
+F6                   Build Solution (vaihtoehtoinen)
+Shift+F6             Kaanna vain aktiivinen projekti
+F5                   Kaynnista virheenkorjauksen (Debug) kanssa
+Ctrl+F5              Kaynnista ilman virheenkorjausta (nopeampi)
+Shift+F5             Pysayta kaynnissa oleva sovellus (Stop Debugging)
+Ctrl+Shift+F5        Kaynnista sovellus uudelleen (Restart Debugging)
+Alt+F10              Apply Code Changes / Hot Reload ajossa
+
+6. VIRHEENKORJAUS (DEBUGGING)
+--------------------------------------------------------------------------------
+F9                   Aseta / poista Breakpoint nykyiselle riville
+Ctrl+F9              Ota Breakpoint kayttoon / pois poistamatta sita
+Ctrl+Shift+F9        Poista kaikki Breakpointit
+Ctrl+Alt+B           Avaa Breakpoints-ikkuna
+F10                  Step Over (suorita rivi, ala astu metodin sisalle)
+F11                  Step Into (astu kutsuttavan metodin sisalle)
+Shift+F11            Step Out (poistu nykyisesta metodista kutsujaan)
+Ctrl+F10             Run to Cursor (aja koodia kursorin kohdalle asti)
+Ctrl+Shift+F10       Set Next Statement (hyppaa ajossa kursorin riville)
+Ctrl+Alt+I           Avaa Immediate Window
+Ctrl+Alt+C           Avaa Call Stack (kutsupino)
+Shift+F9             QuickWatch (tarkastele valitun muuttujan arvoa)
+
+7. KOODIN TAITTO (OUTLINING)
