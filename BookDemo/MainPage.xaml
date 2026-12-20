@@ -8,47 +8,52 @@
     <Grid
         Padding="20"
         RowDefinitions="Auto,*,Auto, Auto, Auto"
-        RowSpacing="12">
+        RowSpacing="10">
 
 
-            <Label
-                Text="{Binding PageTitle}"
-                FontSize="28"
-                FontAttributes="Bold" />
+        <Label
+            Text="{Binding PageTitle}"
+            FontSize="28"
+            FontAttributes="Bold" />
 
-            <CollectionView Grid.Row="1"
-                            ItemsSource="{Binding Books}"
-                            EmptyView="Kirjoja ei ole vielä lisätty">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border Padding="12" Margin="0,4">
-                            <VerticalStackLayout Spacing="4">
-                                <Label Text="{Binding Title}"
-                                       FontAttributes="Bold"
-                                       FontSize="18" />
-                                <Label Text="{Binding Author}" />
-                                <Label Text="{Binding Description}"
-                                            FontSize="13" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>   
+        <VerticalStackLayout Grid.Row="1" Spacing="4">
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="13" />
+
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Books}"
+                        EmptyView="Kirjoja ei ole saatavilla">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,4">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Title}"
+                                    FontAttributes="Bold"
+                                    FontSize="18" />
+                            <Label Text="{Binding Author}" />
+                            <Label Text="{Binding Description}"
+                                        FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>   
                 
-            </CollectionView>
+        </CollectionView>
 
 
-            <Button Grid.Row="2"
-            Text="Lisää testikirja"      
-            Command="{Binding AddTestBookCommand}" />
-
-            <Button Grid.Row="3"
-                    Text="Lisää kirja"
-                    Command="{Binding GoToAddBookCommand}" />
+        <Button Grid.Row="3"
+        Text="Päivitä lista"      
+        Command="{Binding AddTestBookCommand}" />
 
         <Button Grid.Row="4"
-                    Text="Tietoja"
-                    Command="{Binding GoToAboutCommand}" />
+                Text="Lisää kirja"
+                Command="{Binding GoToAddBookCommand}" />
 
+        <Button Grid.Row="5"
+                    Text="Tietoja"
+                Command="{Binding GoToAboutCommand}" />
 
     </Grid>
 </ContentPage>
