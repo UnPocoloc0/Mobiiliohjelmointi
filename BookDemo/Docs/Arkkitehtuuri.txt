@@ -1,0 +1,104 @@
+﻿================================================================================
+TASO 1: SYSTEM CONTEXT (Yläperspektiivi)
+================================================================================
+
++-------------------+
+|     Käyttäjä      |
+| (Lukija / Opisk.) |
++---------+---------+
+          | Selaa, lisää ja
+          | poistaa kirjoja
+          v
++-------------------+          Lukee / kirjoittaa          +------------------+
+|     BookDemo      | <----------------------------------> |  Paikallinen     |
+| (.NET MAUI -sov.) |          (JSON-muodossa)             |  tiedostojärj.   |
++-------------------+                                      | (books.json)     |
+                                                           +------------------+
+
+
+
+================================================================================
+TASO 2: CONTAINER (Sovelluksen sisäinen kokonaisrakenne)
+================================================================================
++------------------------------------------------------------------------------+
+|  BookDemo (.NET MAUI -mobiilisovellus)                                       |
+|                                                                              |
+|  +---------------------------+        +-----------------------------------+  |
+|  |   App & AppShell          | -----> |   Views (XAML-käyttöliittymä)     |  |
+|  |   (Käynnistys & Reititys) | ohjaa  |   MainPage, AddBookPage,          |  |
+|  +---------------------------+        |   AboutPage                       |  |
+|                                       +-----------------+-----------------+  |
+|                                                         | {Binding} &        |
+|                                                         | Commands           |
+|                                                         v                    |
+|                                       +-----------------------------------+  |
+|                                       |   ViewModels (Tilanhallinta)      |  |
+|                                       |   MainViewModel, AddBookViewModel |  |
+|                                       +-----------------+-----------------+  |
+|                                                         | Kutsuu metodeja    |
+|                                                         v                    |
+|                                       +-----------------------------------+  |
+|                                       |   Services (Tieto & Logiikka)     |  |
+|                                       |   BookRepository, BookService     |  |
+|                                       +-----------------+-----------------+  |
+|                                                         |                    |
++---------------------------------------------------------|--------------------+
+                                                          | File I/O
+                                                          v
+                 +-----------------------+      +-----------------------+
+                 |  Sovelluspaketti      | ---> |  Laitekohtainen data  |
+                 |  (Resources/Raw/      | kop. |  (AppDataDirectory/   |
+                 |   books.json)         | alus |   books.json)         |
+                 +-----------------------+      +-----------------------+
+
+
+
+================================================================================
+TASO 3: COMPONENT (Moduulien väliset riippuvuudet ja elinkaaret)
+================================================================================
+
+[SINGLETON = 1 yhteinen olio]          [TRANSIENT = uusi olio tarvittaessa]
+  +-----------------------------+        +-----------------------------------+
+  | BookService                 |        | MainPage                          |
+  | - LoadBooksAsync()          |        | - OnAppearing() -> LoadBooksCmd   |
+  | - SaveBooksAsync()          |        +-----------------+-----------------+
+  +--------------+--------------+                          | BindingContext
+                 ^                                         v
+                 | käyttää               +-----------------------------------+
+  +--------------+--------------+        | MainViewModel                     |
+  | BookRepository              | <----- | - Books (viite Repositoryyn)      |
+  | - Books (ObservableColl.)   | DI     | - IsLoading, StatusMessage        |
+  | - IsLoaded                  |        | - Load/Delete/GoTo-komennot       |
+  | - Add/Remove/GetNextId      |        +-----------------------------------+
+  +--------------+--------------+
+                 ^                       +-----------------------------------+
+                 | DI                    | AddBookPage                       |
+                 |                       +-----------------+-----------------+
+                 |                                         | BindingContext
+                 |                                         v
+                 |                       +-----------------------------------+
+                 +---------------------- | AddBookViewModel                  |
+                                         | - Title, Author, Description      |
+                                         | - CanSave() & SaveCommand         |
+                                         | - CancelCommand                   |
+                                         +-----------------------------------+
+
+
+
+================================================================================
+TASO 4: CODE/ UML-LUOKKAKAAVIO (Dataluokka ja peruslogiikka)
+================================================================================
+
++-----------------------------------+        +---------------------------------+
+| <<Model>> Book                    |        | <<Repository>> BookRepository   |
++-----------------------------------+        +---------------------------------+
+| + Id : int                        | 1    * | - bookService : BookService     |
+| + Title : string = ""             | <----- | + Books : ObservableCollection  |
+| + Author : string = ""            | sisält.| + IsLoaded : bool               |
+| + Description : string = ""       |        +---------------------------------+
++-----------------------------------+        | + LoadAsync() : Task            |
+                                             | + AddAsync(Book) : Task         |
+                                             | + RemoveAsync(Book) : Task      |
+                                             | + GetNextId() : int             |
+                                             | - SaveAsync() : Task            |
+                                             +---------------------------------+

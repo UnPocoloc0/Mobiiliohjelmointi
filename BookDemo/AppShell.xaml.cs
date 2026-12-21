@@ -13,7 +13,7 @@ public partial class AppShell : Shell
 		Items.Add(new ShellContent
 		{
 			Title = "Kirjat",
-				Content = services.GetRequiredService<MainPage>()
+			Content = services.GetRequiredService<MainPage>()
 		});
 	}
 }
