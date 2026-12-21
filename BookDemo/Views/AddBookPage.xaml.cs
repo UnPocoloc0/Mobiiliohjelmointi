@@ -8,7 +8,7 @@ public partial class AddBookPage : ContentPage
 	{
 		InitializeComponent();
 
-		//BindingContext = new AddBookViewModel();
+
 		BindingContext = viewModel;
 	}
 }

@@ -27,8 +27,18 @@
                     HeightRequest="120" />
           
             
-            <Label Text="Tallennustoiminto lisätään myöhemmässä työpajassa"
+            <!--<Label Text="Tallennustoiminto lisätään myöhemmässä työpajassa"
+                   FontSize="13" />-->
+
+            <Label Text="{Binding ValidationMessage}"
                    FontSize="13" />
+            
+            <Button Text="Tallenna"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Text="Peruuta"
+                    Command="{Binding CancelCommand}" />
+
 
             <Button Text="Peruuta"
                     Command="{Binding CancelCommand}" />
