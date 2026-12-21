@@ -7,11 +7,13 @@ public partial class MainPage : ContentPage
 {
 	private readonly MainViewModel viewModel;
 
-	public MainPage()
+	public MainPage(MainViewModel viewModel)
 	{
 
 		InitializeComponent();
-		viewModel = new MainViewModel();
+		//viewModel = new MainViewModel();
+
+		this.viewModel = viewModel; 
 		BindingContext = viewModel;
 		/*`BindingContext = new MainViewModel();` määrittää olion, josta MainPagen `{Binding ...}`-lausekkeet
 			etsivät tietonsa.*/
@@ -21,8 +23,8 @@ public partial class MainPage : ContentPage
     {
         base.OnAppearing();
 
-		if (viewModel.Books.Count == 0)
-			viewModel.LoadBooksCommand.Execute(null);
+		//if (viewModel.Books.Count == 0)
+		viewModel.LoadBooksCommand.Execute(null);
     }
 
 }

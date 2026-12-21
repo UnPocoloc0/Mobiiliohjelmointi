@@ -4,7 +4,7 @@ using BookDemo.Models;
 
 namespace BookDemo.Services;
 
-internal class BookRepository
+public class BookRepository
 {
     private readonly BookService bookservice;
 

@@ -2,14 +2,19 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using BookDemo.Models;
-using BookDemo.Views;
 using BookDemo.Services;
+using BookDemo.Views;
 
 namespace BookDemo.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    private readonly BookService bookService = new();
+    //private readonly BookService bookService = new();
+
+    private readonly BookRepository repository;
+
+    public ObservableCollection<Book> Books => repository.Books;
+
 
     [ObservableProperty]
     private string pageTitle = "Kirjalista";
@@ -20,7 +25,12 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private bool isLoading;
 
-    public ObservableCollection<Book> Books { get; } = new();
+    //public ObservableCollection<Book> Books { get; } = new();
+
+    public MainViewModel(BookRepository repository)
+    {
+        this.repository = repository;
+    }
 
     [RelayCommand]
     private async Task LoadBooksAsync()
@@ -33,13 +43,16 @@ public partial class MainViewModel : ObservableObject
             IsLoading = true;
             StatusMessage = "Ladataan kirjoja...";
 
-            List<Book> books = await bookService.LoadBooksAsync();
+            await repository.LoadAsync();
+            StatusMessage = $"Kirjoja yhteensä: {Books.Count}";
 
-            Books.Clear();
+            //List<Book> books = await bookService.LoadBooksAsync();
 
-            foreach (Book book in books)
-                Books.Add(book);
-            StatusMessage = $"Ladattu {Books.Count} kirjaa";
+            //Books.Clear();
+
+            //foreach (Book book in books)
+            //    Books.Add(book);
+            //StatusMessage = $"Ladattu {Books.Count} kirjaa";
 
         }
         catch (Exception ex)
@@ -66,6 +79,16 @@ public partial class MainViewModel : ObservableObject
     private async Task GoToAboutAsync()
     {
         await Shell.Current.GoToAsync(nameof(AboutPage));
+    }
+
+    [RelayCommand]
+    private void DeleteBook(Book book)
+    {
+        if (book is null)
+            return;
+
+        repository.Remove(book);
+        StatusMessage = $"Kirja poistettu. Kirjoja yhteensä: {Books.Count}";
     }
 
 }
