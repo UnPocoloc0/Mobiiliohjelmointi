@@ -82,10 +82,16 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void DeleteBook(Book book)
+    private async Task DeleteBookAsync(Book book)
     {
         if (book is null)
             return;
+
+        bool delete = await Shell.Current.DisplayAlert(
+            "Poista kirja",
+            $"Poistetaanko {book.Title}?",
+            "Poista",
+            "Peruuta");
 
         repository.Remove(book);
         StatusMessage = $"Kirja poistettu. Kirjoja yhteensä: {Books.Count}";
