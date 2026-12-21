@@ -19,12 +19,6 @@ public partial class AddBookViewModel : ObservableObject
     private string author = string.Empty;
 
 
-    //[ObservableProperty]
-    //private string title = string.Empty;
-
-    //[ObservableProperty]
-    //private string author = string.Empty;
-
     [ObservableProperty]
     private string description = string.Empty;
 

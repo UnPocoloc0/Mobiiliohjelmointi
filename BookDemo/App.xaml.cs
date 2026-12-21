@@ -11,8 +11,4 @@ public partial class App : Application
 		MainPage = appShell;
 	}
 
-	//protected override Window CreateWindow(IActivationState? activationState)
-	//{
-	//	return new Window(new AppShell());
-	//}
 }
