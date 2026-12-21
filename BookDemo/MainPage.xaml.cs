@@ -11,13 +11,11 @@ public partial class MainPage : ContentPage
 	{
 
 		InitializeComponent();
-		//viewModel = new MainViewModel();
+		
 
 		this.viewModel = viewModel; 
 		BindingContext = viewModel;
-		/*`BindingContext = new MainViewModel();` määrittää olion, josta MainPagen `{Binding ...}`-lausekkeet
-			etsivät tietonsa.*/
-		//BindingContext = new MainViewModel();
+
 	}
     protected override void OnAppearing()
     {
