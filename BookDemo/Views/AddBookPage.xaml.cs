@@ -4,10 +4,11 @@ namespace BookDemo.Views;
 
 public partial class AddBookPage : ContentPage
 {
-	public AddBookPage()
+	public AddBookPage(AddBookViewModel viewModel)
 	{
 		InitializeComponent();
 
-		BindingContext = new AddBookViewModel();
+		//BindingContext = new AddBookViewModel();
+		BindingContext = viewModel;
 	}
 }
