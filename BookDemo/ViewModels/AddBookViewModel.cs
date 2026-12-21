@@ -62,7 +62,6 @@ public partial class AddBookViewModel : ObservableObject
     }
 
 
-
     [RelayCommand]
     private async Task CancelAsync()
     {

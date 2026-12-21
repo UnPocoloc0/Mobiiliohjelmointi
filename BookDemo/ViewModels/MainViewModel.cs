@@ -9,7 +9,7 @@ namespace BookDemo.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    //private readonly BookService bookService = new();
+
 
     private readonly BookRepository repository;
 
@@ -25,7 +25,6 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private bool isLoading;
 
-    //public ObservableCollection<Book> Books { get; } = new();
 
     public MainViewModel(BookRepository repository)
     {
@@ -45,14 +44,6 @@ public partial class MainViewModel : ObservableObject
 
             await repository.LoadAsync();
             StatusMessage = $"Kirjoja yhteensä: {Books.Count}";
-
-            //List<Book> books = await bookService.LoadBooksAsync();
-
-            //Books.Clear();
-
-            //foreach (Book book in books)
-            //    Books.Add(book);
-            //StatusMessage = $"Ladattu {Books.Count} kirjaa";
 
         }
         catch (Exception ex)
@@ -88,14 +79,27 @@ public partial class MainViewModel : ObservableObject
             return;
 
         bool delete = await Shell.Current.DisplayAlert(
-            "Poista kirja",
-            $"Poistetaanko {book.Title}?",
-            "Poista",
-            "Peruuta");
+            "poista kirja",
+            $"poistetaanko {book.Title}?",
+            "poista",
+            "peruuta");
 
-        repository.Remove(book);
-        StatusMessage = $"Kirja poistettu. Kirjoja yhteensä: {Books.Count}";
+        if (!delete)
+            return;
+
+        try
+        {
+            await repository.RemoveAsync(book);
+
+            StatusMessage = $"Kirja poistettu. Kirjoja yhteensä: {Books.Count}";
+        }
+        catch (Exception ex)
+        {
+
+            StatusMessage = $"Poistaminen epäonnistui: {ex.Message}";
+        }
     }
+
 
 }
 
