@@ -21,7 +21,7 @@ public partial class MainPage : ContentPage
     {
         base.OnAppearing();
 
-		//if (viewModel.Books.Count == 0)
+	
 		viewModel.LoadBooksCommand.Execute(null);
     }
 

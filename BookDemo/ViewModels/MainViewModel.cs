@@ -9,7 +9,7 @@ namespace BookDemo.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-
+    public int BookCount => Books.Count;
 
     private readonly BookRepository repository;
 
@@ -29,6 +29,14 @@ public partial class MainViewModel : ObservableObject
     public MainViewModel(BookRepository repository)
     {
         this.repository = repository;
+
+        Books.CollectionChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(BookCount));
+
+            StatusMessage = $"Kirjalista päivitetty, Kirjoja yhteensä: {Books.Count}";
+        };
+
     }
 
     [RelayCommand]
@@ -78,7 +86,7 @@ public partial class MainViewModel : ObservableObject
         if (book is null)
             return;
 
-        bool delete = await Shell.Current.DisplayAlert(
+        bool delete = await Shell.Current.DisplayAlertAsync(
             "poista kirja",
             $"poistetaanko {book.Title}?",
             "poista",
