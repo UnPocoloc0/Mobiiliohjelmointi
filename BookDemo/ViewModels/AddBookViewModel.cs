@@ -48,10 +48,17 @@ public partial class AddBookViewModel : ObservableObject
             Author = Author.Trim(),
             Description = Description.Trim()
         };
+        try
+        {
+            await repository.AddAsync(newBook);
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
 
-        repository.Add(newBook);
-
-        await Shell.Current.GoToAsync("..");
+            ValidationMessage =
+                $"Tallentaminen epäonnistui: {ex.Message}";
+        }
     }
 
 

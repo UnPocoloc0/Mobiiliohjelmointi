@@ -1,12 +1,11 @@
 ﻿using System.Collections.ObjectModel;
-using System.Security.Cryptography.X509Certificates;
 using BookDemo.Models;
 
 namespace BookDemo.Services;
 
 public class BookRepository
 {
-    private readonly BookService bookservice;
+    private readonly BookService bookService;
 
     public ObservableCollection<Book> Books { get; } = new();
 
@@ -14,7 +13,7 @@ public class BookRepository
 
     public BookRepository(BookService bookService)
     {
-        this.bookservice = bookService;
+        this.bookService = bookService;
     }
 
     public async Task LoadAsync()
@@ -22,7 +21,7 @@ public class BookRepository
         if (IsLoaded)
             return;
 
-        List<Book> books = await bookservice.LoadBooksAsync();
+        List<Book> books = await bookService.LoadBooksAsync();
 
         Books.Clear();
 
@@ -33,22 +32,29 @@ public class BookRepository
     }
 
 
-    public void Add(Book book)
+    public async Task AddAsync(Book book)
 
     {
         Books.Add(book);
+        await SaveAsync();
+
     }
 
-    public void Remove(Book book)
+    public async Task RemoveAsync(Book book)
     {
         Books.Remove(book);
+        await SaveAsync();
     }
 
     public int GetNextId()
     {
 
-    return Books.Count == 0 ? 1 : Books.Max(book => book.Id) + 1;
+        return Books.Count == 0 ? 1 : Books.Max(book => book.Id) + 1;
 
+    }
+    private async Task SaveAsync()
+    {
+        await bookService.SaveBooksAsync(Books);
     }
 }
 
