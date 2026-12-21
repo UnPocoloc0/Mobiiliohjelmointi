@@ -71,3 +71,71 @@ public partial class AddBookViewModel : ObservableObject
 }
 
 
+/*
+================================================================================
+YLÄTASON KUVAUS
+================================================================================
+Tiedosto: ViewModels/AddBookViewModel.cs
+Tarkoitus: Vastaa uuden kirjan lisäämissivun logiikasta, lomakkeen kenttien
+tilanhallinnasta, validoinnista (Tallennus sallittu vain jos nimi ja tekijä on
+annettu) sekä kirjan tallentamisesta yhteisen BookRepository-tietovaraston
+kautta.
+
+================================================================================
+PSEUDOKOODI
+================================================================================
+LUOKKA AddBookViewModel (perii ObservableObject):
+  KENTÄT:
+    repository (yksityinen viite BookRepository-luokkaan)
+    title = "" (ilmoittaa muutoksesta SaveCommandille)
+    author = "" (ilmoittaa muutoksesta SaveCommandille)
+    description = ""
+    validationMessage = ""
+
+  KONSTRUKTORI(repository):
+    tallenna saatu repository omaan kenttään
+
+  FUNKTIO CanSave():
+    PALAUTA (Title ei ole tyhjä/välilyöntejä) JA
+            (Author ei ole tyhjä/välilyöntejä)
+
+  KOMENTO SaveAsync() [ehto: CanSave]:
+    luo uusi Book-olio:
+      Id = repository.GetNextId()
+      Title = Title ilman alku-/loppuvälilyöntejä
+      Author = Author ilman alku-/loppuvälilyöntejä
+      Description = Description ilman alku-/loppuvälilyöntejä
+    YRITÄ:
+      kutsu repository.AddAsync(newBook)
+      palaa edelliselle sivulle ("..")
+    JOS VIRHE (ex):
+      aseta ValidationMessage = "Tallentaminen epäonnistui: " + ex.Message
+
+  KOMENTO CancelAsync():
+    palaa edelliselle sivulle ("..")
+
+================================================================================
+TARKEMPI KUVAUS
+================================================================================
+- [ObservableProperty] (title, author, description, validationMessage):
+  CommunityToolkit.Mvvm generoi taustalla julkiset ominaisuudet (isolla
+  alkukirjaimella) ja lähettää muutosilmoitukset XAML-käyttöliittymälle.
+
+- [NotifyCanExecuteChangedFor(nameof(SaveCommand))]: Aina kun Title tai Author
+  muuttuu, käyttöliittymää pyydetään tarkistamaan uudelleen SaveCommandin
+  CanSave()-ehto, jolloin Tallenna-painike aktivoituu/deaktivoituu heti.
+
+- repository: Saa jaetun BookRepository-instanssin konstruktorin kautta
+  (Dependency Injection).
+
+- CanSave(): Estää tyhjän kirjan tallentamisen tarkistamalla, että sekä Title
+  että Author sisältävät muutakin kuin välilyöntejä.
+
+- SaveAsync() -> [RelayCommand(CanExecute = nameof(CanSave))]: Generoi
+  SaveCommand-komennon. Trim()-metodi siistii ylimääräiset välilyönnit ennen
+  tallennusta. Virhetilanteessa poikkeus napataan ja näytetään
+  ValidationMessage-tekstinä.
+
+- CancelAsync() -> [RelayCommand]: Generoi CancelCommand-komennon, joka
+  navigoi suoraan takaisin edelliselle sivulle Shell-reitityksellä ("..").
+*/

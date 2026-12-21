@@ -8,12 +8,39 @@ public class Book
     public string Description { get; set; } = string.Empty;
 }
 
-/*
- Luo oma profiili Visual Studion asetuksissa:
 
-Mene Tools → Options → Environment → Terminal.
+/*============================================================================
+  YLÄTASON KUVAUS
+  ============================================================================
+  Tiedosto: Models/Book.cs
+  Tarkoitus: Malliluokka (Model), joka kuvaa yksittäisen kirjan perustiedot.
+  Luokkaa käytetään tiedon siirtämiseen ja näyttämiseen sovelluksen eri
+  kerrosten (Data, ViewModel, View) välillä.
+  
+  ============================================================================
+  PSEUDOKOODI
+  ============================================================================
+  LUOKKA Book:
+    Id          <- kokonaisluku (kirjan yksilöllinen tunniste)
+    Title       <- merkkijono, oletuksena tyhjä ""
+    Author      <- merkkijono, oletuksena tyhjä ""
+    Description <- merkkijono, oletuksena tyhjä ""
+    
+  ============================================================================
+  TARKEMPI KUVAUS
+  ============================================================================
+  - Id (int): Yksilöi jokaisen kirjan. Mahdollistaa myöhemmin esim. kirjan
+    muokkauksen, poiston tai hakemisen tietokannasta.
 
-Paina Add, anna nimeksi esimerkiksi Git, ja valitse komentoriviksi PowerShell (esim. pwsh.exe tai powershell.exe).
+  - Title (string): Kirjan nimi. Alustetaan arvoon string.Empty null-virheiden
+    ja C#:n käännösvaroitusten välttämiseksi.
 
-Sen jälkeen voit avata uuden "Git"-nimisen terminaalin suoraan Visual Studion terminaalin +-alasvetovalik
+  - Author (string): Kirjan tekijä. Alustetaan arvoon string.Empty.
+
+  - Description (string): Lyhyt kuvaus kirjasta. Alustetaan arvoon
+    string.Empty.
+  
+  Arkkitehtuuri: Puhdas dataloukko (POCO), ei sisällä sovelluslogiikkaa tai
+  riippuvuuksia käyttöliittymään (XAML).
+  ============================================================================
  */
