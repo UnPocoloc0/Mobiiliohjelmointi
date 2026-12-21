@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using BookDemo.Models;
+using BookDemo.Services;
 
 namespace BookDemo.ViewModels;
 
