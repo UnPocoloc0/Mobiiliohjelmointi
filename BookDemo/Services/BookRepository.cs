@@ -17,7 +17,7 @@ internal class BookRepository
         this.bookservice = bookService;
     }
 
-    public async Task LadAsync()
+    public async Task LoadAsync()
     {
         if (IsLoaded)
             return;
