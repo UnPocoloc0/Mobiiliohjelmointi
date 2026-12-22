@@ -24,8 +24,9 @@ public class MovieRepository
         if (IsLoaded)
         {
             return;
+        }
 
-            List<HorrorMovie> movies = await movieService.GetMoviesAsync();
+        List<HorrorMovie> movies = await movieService.GetMoviesAsync();
 
             Movies.Clear();
 
@@ -34,6 +35,6 @@ public class MovieRepository
                 Movies.Add(movie);
             }
             IsLoaded = true;
-        }
+       
     }
 }
