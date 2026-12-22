@@ -1,0 +1,107 @@
+# HorrorMovieApp – Projektin kehityspäiväkirja (Osa 1)
+
+Uusi `.NET MAUI` -projekti, joka rakennetaan `BookDemo`-harjoituksen
+rinnalle samaan solutioniin. Tavoitteena on viedä opittu arkkitehtuuri
+(MVVM, Repository, DI) uuteen kontekstiin ja lisätä mukaan omia
+ominaisuuksia: reaaliaikainen hakusuodatus ja Master–Detail -rakenne.
+
+---
+
+## 1. Kokonaisuuden hallinta ja arkkitehtuuri
+
+* **Ongelma:** Sovelluksen kasvaessa ja tiedostojen lisääntyessä
+  kokonaiskuva hämärtyy helposti – ihmisen työmuisti ei riitä pitämään
+  kaikkia liikkuvia osia mielessä yhtä aikaa.
+* **Ratkaisu:** Otetaan käyttöön zoomaava ajattelumalli.
+  * *Makrotasolla (sovellus):* C4-kaavio (Konteksti → Kerrokset → UML).
+  * *Mikrotasolla (kooditiedosto):* Kolmitasoinen kommenttilohko
+    (Ylätason kuvaus → Pseudokoodi → Tarkempi kuvaus).
+  * Sama vakio "muoto" toistuu kaikkialla, mikä vapauttaa energiaa
+    itse ongelmanratkaisuun.
+
+## 2. Projektin erottaminen demosta (Omat twistit)
+
+* **Ongelma:** Pelkkä demoprojektin kopioiminen ja kirja-aiheen
+  vaihtaminen elokuviin ei vielä syvennä osaamista riittävästi.
+* **Ratkaisu:** Suunniteltiin kaksi selkeää toiminnallista laajennusta:
+  1. **Reaaliaikainen suodatus:** `SearchText`-haku päänäkymään
+     (esim. `"englund"` löytää *Elm Street* -elokuvat lennosta).
+  2. **Master–Detail -näkymä:** Päänäkymä toimii kevyenä
+     teaser-listana, ja yksittäisen elokuvan tarkemmat tiedot
+     avataan erilliseen `MovieDetailPage`-korttinäkymään.
+
+## 3. Projektin luominen samaan Solutioniin
+
+* **Ongelma:** Haluttiin luoda uusi projekti nopeasti ja toistettavasti
+  ilman raskasta käyttöliittymässä klikkailua, suoraan `BookDemo`:n
+  viereen.
+* **Ratkaisu:** Käytettiin komentorivityökaluja solutionin juuressa:
+  ```powershell
+  dotnet new maui -n HorrorMovieApp -o HorrorMovieApp
+  dotnet sln add HorrorMovieApp/HorrorMovieApp.csproj
+  dotnet add HorrorMovieApp/HorrorMovieApp.csproj package CommunityToolkit.Mvvm
+  ```
+
+ * Tarkista asennettu paketti:
+
+  ``` dotnet list HorrorMovieApp/HorrorMovieApp.csproj package```
+
+
+  ## 4. Päällekkäinen `.gitignore`
+
+* **Ongelma:** Uusi MAUI-template loi oman pienen `.gitignore`-
+  tiedoston projektikansion sisälle, vaikka solutionin juuressa on
+  jo GitHubin laaja VisualStudio-`.gitignore`.
+* **Ratkaisu:** Git osaa yhdistää molemmat, mutta "Single Source of
+  Truth" -periaatteen mukaisesti ylimääräinen alikansion `.gitignore`
+  voidaan poistaa, jotta versionhallinnan säännöt pysyvät yhdessä
+  paikassa.
+
+## 5. Kansiorakenteen piiloutuminen Visual Studiossa
+
+* **Ongelma:** PowerShellillä luodut tyhjät kansiot (`Models`,
+  `Services`, `ViewModels`, `Views`) eivät näkyneet Visual Studion
+  Solution Explorerissa, mikä esti tiedostojen lisäämisen niihin
+  UI:n kautta.
+* **Ratkaisu:** Kytkettiin Solution Explorerin yläpalkista päälle
+  **Show All Files** -tila. Tyhjät kansiot ilmestyivät näkyviin
+  ääriviivoina, ja muuttuvat pysyviksi heti ensimmäisen tiedoston
+  lisäämisen jälkeen.
+
+## 6. View- ja ViewModel-luokkien luominen
+
+* **Ongelma:** `Views`-kansioon lisättävät sivut tarvitsevat sekä
+  XAML-ulkoasun että C# code-behind -tiedoston, kun taas `ViewModels`-
+  ja `Services`-luokat ovat puhdasta C#-koodia.
+* **Ratkaisu:**
+  * `Views`-kansioon luotiin sivut **.NET MAUI ContentPage (XAML)**
+    -pohjalla (`MovieDetailPage`, `AddMoviePage`, `AboutPage`).
+  * `AboutPage` pidetään staattisena, joten sille ei luoda
+    ViewModelia.
+  * C#-luokat (`MainViewModel`, `AddMovieViewModel`,
+    `MovieDetailViewModel`, `MovieRepo`) luotiin komentoriviltä
+    komennolla `dotnet new class -n <Nimi>`.
+  * *Huomio:* `evaluatedLangVersion`-varoitus komentoriviltä luodessa
+    on harmiton ja tiedosto luodaan normaalisti.
+
+## 7. Välivaiheiden karsiminen (`Services`)
+
+* **Ongelma:** `BookDemo`:ssa rakennettiin ensin väliaikaisia
+  ratkaisuja ennen varsinaiseen tietovarastoon siirtymistä.
+* **Ratkaisu:** Koska arkkitehtuuri on nyt selkeä, siirryttiin suoraan
+  yhteiseen `MovieRepo`-tietovarastoon (`ObservableCollection`) ilman
+  turhia harjoitteluvälivaiheita.
+
+## 8. Kehitysympäristön visuaalinen hahmottaminen
+
+* **Ongelma:** Usean eri terminaalin (Git, PowerShell, Oma) välillä
+  työskennellessä ei aina hahmottanut silmäyksellä, mikä profiili oli
+  auki, eikä Visual Studio tarjoa profiilikohtaista taustaväriasetusta
+  suoraan käyttöliittymässä.
+* **Ratkaisu:** Asetettiin `Oma`-profiilin käynnistysargumentteihin
+  ANSI True Color -ohjauskoodi, joka maalaa taustan tutuksi
+  PowerShell-tummansiniseksi (`#012456`) ja tekstin pehmeän
+  harmaaksi (`#D4D4D4`) ennen `Clear-Host`-komentoa:
+  ```powershell
+  [Console]::Write([char]27 + '[48;2;1;36;86m' + [char]27 + '[38;2;212;212;212m'); Clear-Host
+
