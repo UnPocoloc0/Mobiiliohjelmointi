@@ -32,26 +32,26 @@ public class BookService
         return JsonSerializer.Deserialize<List<Book>>(
             json,
             jsonOptions) ?? new List<Book>();
-        }
+     }
 
-        public async Task SaveBooksAsync(IEnumerable<Book> books)
-        {
-            string json = JsonSerializer.Serialize(books, jsonOptions);
-            await File.WriteAllTextAsync(DataFilePath, json);
-        }
+    public async Task SaveBooksAsync(IEnumerable<Book> books)
+    {
+        string json = JsonSerializer.Serialize(books, jsonOptions);
+        await File.WriteAllTextAsync(DataFilePath, json);
+    }
 
-        private async Task<List<Book>> LoadInitialBooksAsync()
-        {
+    private async Task<List<Book>> LoadInitialBooksAsync()
+    {
 
-            using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
+        using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
 
 
-            using StreamReader reader = new(stream);
-            string json = await reader.ReadToEndAsync();
+        using StreamReader reader = new(stream);
+        string json = await reader.ReadToEndAsync();
 
-            return JsonSerializer.Deserialize<List<Book>>(
-            json,
-            jsonOptions) ?? new List<Book>();
+        return JsonSerializer.Deserialize<List<Book>>(
+        json,
+        jsonOptions) ?? new List<Book>();
     }
 }
 

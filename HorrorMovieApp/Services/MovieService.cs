@@ -1,6 +1,45 @@
-﻿namespace HorrorMovieApp.Services;
+﻿using System.Text.Json;
+using HorrorMovieApp.Models;
+
+namespace HorrorMovieApp.Services;
 
 public class MovieService
 {
+    /*
+
+    Avaa movies.json-tiedoston sovelluksen paketista (FileSystem.OpenAppPackageFileAsync).
+
+    Lukee tekstin tiedostosta (StreamReader).
+
+    Kääntää JSON-tekstin List<HorrorMovie>-listaksi (JsonSerializer.Deserialize).
+
+    Palauttaa listan (tai tyhjän listan [], jos tiedosto oli tyhjä).
+    */
+
+
+    private const string FileName = "movies.json";
+
+    private readonly JsonSerializerOptions jsonSerializerOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        WriteIndented = true
+    };
+
+    private async Task<List<HorrorMovie>> GetMoviesAsync()
+    {
+        using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
+
+        using StreamReader reader = new(stream);
+        string json = await reader.ReadToEndAsync();
+
+        return JsonSerializer.Deserialize<List<HorrorMovie>>(
+            json,
+            jsonSerializerOptions) ?? new List<HorrorMovie>();
+    }
+
+
+
 
 }
+
+
