@@ -123,6 +123,7 @@ ominaisuuksia: reaaliaikainen hakusuodatus ja Master–Detail -rakenne.
 New-Item AddMovieViewModel.cs
 dotnet new class -n AddMovieViewModel
 dotnet new class -n HorrorMovie --namespace HorrorMovieApp.Models
+dotnet new maui-page-xaml -n AddMoviePage --namespace HorrorMovieApp.Views
 ```
 
 ## 9. `InitializeComponent` katosi uudelleennimeämisen jälkeen
@@ -144,3 +145,6 @@ dotnet new class -n HorrorMovie --namespace HorrorMovieApp.Models
   2. Ajettiin **Build → Clean Solution** ja **Build → Rebuild
      Solution**, jotta vanhat generoidut `.g.cs`-välimuistitiedostot
      siivoutuivat ja kääntäjä loi linkin uudelleen.
+
+# Etsiminen mistä tahansa
+ctrl + shift + f

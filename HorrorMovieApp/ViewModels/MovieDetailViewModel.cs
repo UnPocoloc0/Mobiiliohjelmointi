@@ -9,7 +9,7 @@ public partial class MovieDetailViewModel : ObservableObject
     // TODO: Toteuta elokuvan lisäys ja tallennus myöhemmin
 
     [RelayCommand]
-    private async Task CancesAsync()
+    private async Task CancelAsync()
     {
         await Shell.Current.GoToAsync("..");
     }

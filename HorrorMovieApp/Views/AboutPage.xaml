@@ -1,9 +1,8 @@
 <ContentPage x:Class="HorrorMovieApp.Views.AboutPage"
              Title="AboutPage">
     <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+        <Button 
+           Text="Peruuta"
+           Command="{Binding CancelCommand}"/>
     </VerticalStackLayout>
 </ContentPage>

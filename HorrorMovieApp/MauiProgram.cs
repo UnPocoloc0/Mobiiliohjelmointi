@@ -29,6 +29,7 @@ public static class MauiProgram
 		builder.Services.AddSingleton<AddMovieViewModel>();
 		builder.Services.AddSingleton<MainPageViewModel>();
 		builder.Services.AddSingleton<MovieDetailViewModel>();
+		builder.Services.AddSingleton<AboutViewModel>();
 		return builder.Build();
 	}
 }
