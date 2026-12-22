@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace HorrorMovieApp.ViewModels;
 
-internal class MainPageViewModel
+internal class MainPageViewModel : ObservableObject
 {
+    // TODO: Toteuta elokuvan lisäys ja tallennus myöhemmin
 }
