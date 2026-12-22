@@ -181,3 +181,45 @@ ctrl + shift + f
 
 # Pikakomennot
 * XAML jiiriin ctrl + k ja ctrl + d 
+
+## 11. JSON-datan lataus ja näkymättömät elokuvat
+
+* **Ongelma:** Elokuvien `movies.json`-latausputki (`MovieService`
+  → `MovieRepository` → `MainPageViewModel` → `CollectionView`)
+  saatiin kääntymään ilman virheitä, mutta päänäkymän lista pysyi
+  tyhjänä. Aluksi ruudulla näkyi `EmptyView`-teksti ("Ei elokuvia
+  saatavilla"), ja myöhemmin jopa se katosi ilman yhtään elokuvaa.
+  Lisäksi välillä vastaan tuli XAML-virhe `Multiple child elements
+  in DataTemplate` sekä puuttuva `</CollectionView>`-sulkutagi.
+* **Miksi näin kävi:**
+  1. `MovieService.GetMoviesAsync()` oli aluksi `private`, joten
+     repository ei voinut kutsua sitä.
+  2. `MovieRepository.LoadAsync()`-metodissa `if (IsLoaded)`-lohkon
+     aaltosulku jäi liian alas, minkä takia latauskoodi jäi
+     `return;`-lauseen taakse ajamatta.
+  3. `MainPageViewModel.LoadMoviesAsync()` oli `private`, joten
+     `MainPage.xaml.cs`:n `OnAppearing()` ei päässyt käynnistämään
+     latausta.
+  4. Ratkaiseva syy tyhjiin riveihin oli `HorrorMovie`-datamallissa:
+     luokassa ei ollut julkisia (`public`) `{ get; set; }`
+     -ominaisuuksia. `JsonSerializer` loi kyllä 15 tyhjää oliota
+     (mistä syystä `EmptyView` katosi!), mutta ei voinut täyttää
+     arvoja eikä XAML:n `{Binding}` nähnyt kenttiä.
+  5. `MainPage.xaml`:ssä `</CollectionView>`-sulkutagi oli
+     puuttunut ja myöhemmin tallentamattomat muutokset aiheuttivat
+     `DataTemplate`- ja `InitializeComponent`-virheitä.
+* **Ratkaisu:**
+  1. Muutettiin `MovieService.GetMoviesAsync()` ja
+     `MainPageViewModel.LoadMoviesAsync()` julkisiksi (`public`).
+  2. Korjattiin `if (IsLoaded)`-lohkon sulku `MovieRepository`:ssä
+     ja kutsuttiin latausta `MainPage.xaml.cs`:n `OnAppearing()`
+     -metodista.
+  3. Lisättiin `public`-määre ja `{ get; set; }` kaikkiin
+     `HorrorMovie`-mallin ominaisuuksiin.
+  4. Siistittiin `MainPage.xaml`:n rakenne (`</CollectionView>` ja
+     yksi `<VerticalStackLayout>` `<DataTemplate>`:n sisään).
+     Visual Studion `Ctrl + K, Ctrl + D` auttoi pitämään XAML:n
+     sisennykset kurissa.
+* **Tulos:** Kaikki 15 elokuvaa latautuvat `movies.json`-tiedostosta
+  ja piirtyvät päänäkymän `CollectionView`-listaan (otsikko, ohjaaja
+  ja valmistumisvuosi).
