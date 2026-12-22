@@ -9,6 +9,8 @@ public class MovieRepository
     private readonly MovieService movieService;
     public ObservableCollection<HorrorMovie> Movies { get; } = new();
 
+    public bool IsLoaded { get; set; }
+
 
 
     public MovieRepository(MovieService movieService)
@@ -17,7 +19,21 @@ public class MovieRepository
     }
 
 
+    public async Task LoadAsync()
+    {
+        if (IsLoaded)
+        {
+            return;
 
+            List<HorrorMovie> movies = await movieService.GetMoviesAsync();
 
+            Movies.Clear();
 
+            foreach (HorrorMovie movie in movies)
+            {
+                Movies.Add(movie);
+            }
+            IsLoaded = true;
+        }
+    }
 }
