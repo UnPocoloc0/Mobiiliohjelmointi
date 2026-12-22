@@ -25,7 +25,7 @@ public class MovieService
         WriteIndented = true
     };
 
-    private async Task<List<HorrorMovie>> GetMoviesAsync()
+    public async Task<List<HorrorMovie>> GetMoviesAsync()
     {
         using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
 

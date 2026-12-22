@@ -22,6 +22,7 @@ public static class MauiProgram
 		builder.Logging.AddDebug();
 #endif
 		builder.Services.AddSingleton<MovieService>();
+		builder.Services.AddSingleton<MovieRepository>();
 		// Määritellään elinkaari
 		builder.Services.AddTransient<AboutPage>();
 		builder.Services.AddTransient<AddMoviePage>();
