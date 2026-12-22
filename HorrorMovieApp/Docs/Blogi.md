@@ -36,17 +36,24 @@ ominaisuuksia: reaaliaikainen hakusuodatus ja Master–Detail -rakenne.
   ilman raskasta käyttöliittymässä klikkailua, suoraan `BookDemo`:n
   viereen.
 * **Ratkaisu:** Käytettiin komentorivityökaluja solutionin juuressa:
+ 
+
+
   ```powershell
   dotnet new maui -n HorrorMovieApp -o HorrorMovieApp
   dotnet sln add HorrorMovieApp/HorrorMovieApp.csproj
   dotnet add HorrorMovieApp/HorrorMovieApp.csproj package CommunityToolkit.Mvvm
   ```
 
- * Tarkista asennettu paketti:
+* Tarkista asennettu paketti:
 
-  ``` dotnet list HorrorMovieApp/HorrorMovieApp.csproj package```
+  ```powershell
+  dotnet list HorrorMovieApp/HorrorMovieApp.csproj package
+  ```
 
+  # Git
 
+* Commit kannattaa tehdä ennen asennusta ja sen jälkeen.
   ## 4. Päällekkäinen `.gitignore`
 
 * **Ongelma:** Uusi MAUI-template loi oman pienen `.gitignore`-
@@ -103,5 +110,17 @@ ominaisuuksia: reaaliaikainen hakusuodatus ja Master–Detail -rakenne.
   PowerShell-tummansiniseksi (`#012456`) ja tekstin pehmeän
   harmaaksi (`#D4D4D4`) ennen `Clear-Host`-komentoa:
   ```powershell
-  [Console]::Write([char]27 + '[48;2;1;36;86m' + [char]27 + '[38;2;212;212;212m'); Clear-Host
+  [Console]::Write([char]27 + '[48;2;1;36;86m' + [char]27 + '[38;2;212;212;212m'); Clear-Host 
+  ```
 
+  ## Tiedostojen/ luokkien luonti komentoriviltä
+
+* Tyhjän tiedoston luominen vs. valmis luokkarakenne ja nimiavaruus 
+* Nimiavaruus pitää laittaa mukaan määrityksiin, oletuksena tähän tulee projektin juuri 
+
+
+```powershell
+New-Item AddMovieViewModel.cs
+dotnet new class -n AddMovieViewModel
+dotnet new class -n HorrorMovie --namespace HorrorMovieApp.Models
+```
