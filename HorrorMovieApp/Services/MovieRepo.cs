@@ -1,4 +1,4 @@
-﻿namespace HorrorMovieApp;
+﻿namespace HorrorMovieApp.Services;
 
 public class MovieRepo
 {

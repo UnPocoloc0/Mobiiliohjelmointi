@@ -17,14 +17,8 @@
             FontSize="28"
             FontAttributes="Bold" />
 
-
-
-  
-
         <VerticalStackLayout Grid.Row="1" Spacing="4">
-            <!--<Label Text="{Binding StatusMessage}"
-                   FontSize="13" />-->
-              <Label Text="{Binding BookCount,
+            <Label Text="{Binding BookCount,
               StringFormat='Kirjoja: {0}'}"
                FontSize="14" />
             <ActivityIndicator IsRunning="{Binding IsLoading}"

@@ -12,6 +12,6 @@ public class HorrorMovie
     string Description { get; set; } = string.Empty;
     int ReleaseYear { get; set; }
     int DurationMinutes { get; set; }
-    int ScareRateing { get; set; }
+    int ScareRating { get; set; }
 }
 
