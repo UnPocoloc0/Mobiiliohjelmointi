@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using HorrorMovieApp.Views;
 
 namespace HorrorMovieApp.ViewModels;
 
@@ -9,19 +10,22 @@ public partial class MainPageViewModel : ObservableObject
 
 
     [RelayCommand]
+    private async Task GoToAboutPageAsync()
+    {
+        await Shell.Current.GoToAsync(nameof(AboutPage));
+    }
+
+    [RelayCommand]
     private async Task GotToAddMoviePageAsync()
     {
-
+        await Shell.Current.GoToAsync(nameof(AboutPage));
     }
+   
+
     [RelayCommand]
     private async Task GotToMovieDetailPageAsync()
     {
-
-    }
-    [RelayCommand]
-    private async Task GoToAboutPageAsync()
-    {
-
+        await Shell.Current.GoToAsync(nameof(MovieDetailPage));
     }
 
 }
