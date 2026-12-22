@@ -16,14 +16,14 @@ public partial class MainPageViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task GotToAddMoviePageAsync()
+    private async Task GoToAddMoviePageAsync()
     {
         await Shell.Current.GoToAsync(nameof(AboutPage));
     }
    
 
     [RelayCommand]
-    private async Task GotToMovieDetailPageAsync()
+    private async Task GoToMovieDetailPageAsync()
     {
         await Shell.Current.GoToAsync(nameof(MovieDetailPage));
     }
