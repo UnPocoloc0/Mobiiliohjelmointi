@@ -3,30 +3,48 @@
 
     <Grid
         Padding="20"
-        RowDefinitions="Auto, Auto, Auto, Auto"
+        RowDefinitions="Auto, *, Auto, Auto, Auto"
         RowSpacing="10">
 
-    <Label Grid.Row="0"
+        <Label Grid.Row="0"
         Text="Tietoja HorrorMovieApp-sovelluksesta"
         FontSize="30" />
 
-    <VerticalStackLayout
-        Padding="30,0" Spacing="25">
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Movies}"
+                        EmptyView="Ei elokuvia saatavilla">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Title}"
+                           FontSize="20"/>
+                        <Label Text="{Binding Director}"
+                           FontSize="20"/>
+                        <Label Text="{Binding ReleaseYear}"
+                           FontSize="20" />
 
-    
-    </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
 
-        <Button Grid.Row="1"
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2"
                 Text="Tietoja"
                 Command="{Binding GoToAboutPageCommand}" />
 
-        <Button Grid.Row="2"
+        <Button Grid.Row="3"
                 Text="Lisää elokuva"
                 Command="{Binding GoToAddMoviePageCommand}" />
 
-        <Button Grid.Row="3"
+        <Button Grid.Row="4"
                 Text="Näytä tarkemmat tiedot"
                 Command="{Binding GoToMovieDetailPageCommand}" />
+
+
+
+
     </Grid>
 
 </ContentPage>

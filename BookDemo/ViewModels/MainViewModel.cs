@@ -9,11 +9,11 @@ namespace BookDemo.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    public int BookCount => Books.Count;
-
-    private readonly BookRepository repository;
 
     public ObservableCollection<Book> Books => repository.Books;
+    private readonly BookRepository repository;
+    public int BookCount => Books.Count;
+
 
 
     [ObservableProperty]

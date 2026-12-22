@@ -178,3 +178,6 @@ ctrl + shift + f
      ```
 * **Tulos:** "Kävelevä luuranko" toimii – kaikkiin tyhjiin sivuihin
   pääsee navigoimaan ja palaamaan takaisin oman napin kautta.
+
+# Pikakomennot
+* XAML jiiriin ctrl + k ja ctrl + d 

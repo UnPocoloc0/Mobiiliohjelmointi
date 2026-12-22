@@ -1,12 +1,28 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using HorrorMovieApp.Services;
+using System.Collections.ObjectModel;
 using HorrorMovieApp.Views;
+using HorrorMovieApp.Models;
 
 namespace HorrorMovieApp.ViewModels;
 
 public partial class MainPageViewModel : ObservableObject
 {
     // TODO: Toteuta elokuvan lisäys ja tallennus myöhemmin
+
+    private readonly MovieRepository repository;
+
+    public ObservableCollection<HorrorMovie> Movies => repository.Movies;
+
+    [ObservableProperty]
+    private string msg;
+
+    public MainPageViewModel(MovieRepository repository)
+    {
+
+        this.repository = repository;
+    }
 
 
     [RelayCommand]
@@ -26,6 +42,22 @@ public partial class MainPageViewModel : ObservableObject
     private async Task GoToMovieDetailPageAsync()
     {
         await Shell.Current.GoToAsync(nameof(MovieDetailPage));
+    }
+
+    [RelayCommand]
+    public async Task LoadMoviesAsync()
+    {
+        try
+        {
+            await repository.LoadAsync();
+            msg = $"Elokuvien määrä: {Movies.Count}";
+
+        }
+        catch (Exception ex)
+        {
+
+            msg = $"{ex.Message}";
+        }
     }
 
 }
