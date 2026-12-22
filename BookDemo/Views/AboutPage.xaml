@@ -14,6 +14,6 @@
             FontAttributes="Bold" />
         <Label Text="Tämä kirjalistasovellus rakennetaan .NET Maui:lla" />
 
-            <Label Text="Navigointi toteutetaan Shell Routingin avulla" />
+        <Label Text="Navigointi toteutetaan Shell Routingin avulla" />
     </VerticalStackLayout>
 </ContentPage>

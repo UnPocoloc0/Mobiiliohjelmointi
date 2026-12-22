@@ -1,5 +1,5 @@
-<ContentPage x:Class="HorrorMovieApp.Views.MovieDetail"
-             Title="MovieDetail">
+<ContentPage x:Class="HorrorMovieApp.Views.MovieDetailPage"
+             Title="MovieDetailPage">
     <VerticalStackLayout>
         <Label 
             Text="Welcome to .NET MAUI!"

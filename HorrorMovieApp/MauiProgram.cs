@@ -1,3 +1,5 @@
+using HorrorMovieApp.ViewModels;
+using HorrorMovieApp.Views;
 using Microsoft.Extensions.Logging;
 
 namespace HorrorMovieApp;
@@ -18,7 +20,15 @@ public static class MauiProgram
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
+		// Määritellään elinkaari
+		builder.Services.AddTransient<AboutPage>();
+		builder.Services.AddTransient<AddMoviePage>();
+		builder.Services.AddTransient<MainPage>();
+		builder.Services.AddTransient<MovieDetailPage>();
 
+		builder.Services.AddSingleton<AddMovieViewModel>();
+		builder.Services.AddSingleton<MainPageViewModel>();
+		builder.Services.AddSingleton<MovieDetailViewModel>();
 		return builder.Build();
 	}
 }

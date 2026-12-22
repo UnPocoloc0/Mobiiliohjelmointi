@@ -27,9 +27,9 @@ public static class MauiProgram
 
 		builder.Services.AddTransient<MainViewModel>();
 		builder.Services.AddTransient<AddBookViewModel>();
+
 		builder.Services.AddTransient<MainPage>();
 		builder.Services.AddTransient<AddBookPage>();
-
 		builder.Services.AddSingleton<AppShell>();
 		builder.Services.AddSingleton<App>();
 

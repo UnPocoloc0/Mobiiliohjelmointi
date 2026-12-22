@@ -124,3 +124,23 @@ New-Item AddMovieViewModel.cs
 dotnet new class -n AddMovieViewModel
 dotnet new class -n HorrorMovie --namespace HorrorMovieApp.Models
 ```
+
+## 9. `InitializeComponent` katosi uudelleennimeämisen jälkeen
+
+* **Ongelma:** Sivun uudelleennimeämisen (`MovieDetail` →
+  `MovieDetailPage`) jälkeen konstruktoriin ilmestyi käännösvirhe:
+  `The name 'InitializeComponent' does not exist in the current context`.
+* **Miksi näin kävi:** Visual Studion Solution Explorerin *Rename*
+  käsittelee `.xaml`- ja `.xaml.cs`-tiedostoja ensisijaisesti
+  tiedostotasolla eikä aina päivitä molempien luokkanimiä
+  samanaikaisesti. Kun XAML:n `x:Class` ja C#-tiedoston
+  `partial class` eroavat toisistaan, XAML-generaattori ei osaa
+  yhdistää generoimaansa `InitializeComponent()`-metodia uuteen
+  luokkaan.
+* **Ratkaisu:**
+  1. Tarkistettiin ja synkronoitiin nimi ja `namespace` molempiin:
+     * `MovieDetailPage.xaml`: `x:Class="HorrorMovieApp.Views.MovieDetailPage"`
+     * `MovieDetailPage.xaml.cs`: `public partial class MovieDetailPage`
+  2. Ajettiin **Build → Clean Solution** ja **Build → Rebuild
+     Solution**, jotta vanhat generoidut `.g.cs`-välimuistitiedostot
+     siivoutuivat ja kääntäjä loi linkin uudelleen.
