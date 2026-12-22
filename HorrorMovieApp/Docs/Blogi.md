@@ -148,3 +148,33 @@ dotnet new maui-page-xaml -n AddMoviePage --namespace HorrorMovieApp.Views
 
 # Etsiminen mistä tahansa
 ctrl + shift + f
+
+## 10. Mykkänä pysyneet navigointinapit ja harhapolut
+
+* **Ongelma:** Navigointi sivuille ja takaisin (`CancelCommand`) ei
+  reagoinut ollenkaan nappien painalluksiin. Lisäksi yksi siirtymä
+  vei väärälle sivulle (`AboutPage`), vaikka metodin nimi oli
+  `GoToAddMoviePageAsync`.
+* **Miksi näin kävi:**
+  1. Useammasta `.xaml.cs`-tiedostosta oli unohtunut injisoidun
+     ViewModelin kytkentä (`BindingContext = viewModel;`), jolloin
+     XAML:n sidonnat eivät löytäneet komentoja.
+  2. Osasta ViewModel-luokista puuttui `partial`-määre, jota
+     `CommunityToolkit.Mvvm`:n lähdekoodigeneraattori vaatii
+     `*Command`-ominaisuuksien luomiseen taustalla.
+  3. Kopiointi–liittäminen jätti `GoToAddMoviePageAsync`-metodin
+     sisälle väärän reittikohteen (`nameof(AboutPage)`).
+* **Ratkaisu:**
+  1. Lisättiin puuttuvat `partial`-määreet ViewModel-luokkiin.
+  2. Injisoitiin ViewModel ja asetettiin `BindingContext` jokaisen
+     sivun konstruktorissa.
+  3. Korjattiin `GoToAddMoviePageAsync`-metodin kohdereitti oikeaksi:
+     ```csharp
+     [RelayCommand]
+     private async Task GoToAddMoviePageAsync()
+     {
+         await Shell.Current.GoToAsync(nameof(AddMoviePage));
+     }
+     ```
+* **Tulos:** "Kävelevä luuranko" toimii – kaikkiin tyhjiin sivuihin
+  pääsee navigoimaan ja palaamaan takaisin oman napin kautta.
