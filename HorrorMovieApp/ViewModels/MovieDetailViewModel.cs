@@ -39,7 +39,7 @@ public partial class MovieDetailViewModel : ObservableObject
 
         bool confirm = await Shell.Current.DisplayAlertAsync(
             "Poista elokuva",
-            $"Halutako varmasti poistaa elokuvan \"{Movie.Title}\"?", 
+            $"Haluatako varmasti poistaa elokuvan \"{Movie.Title}\"?", 
             "Poista",
             "Peruuta");
 
@@ -56,10 +56,5 @@ public partial class MovieDetailViewModel : ObservableObject
     {
         await Shell.Current.GoToAsync("..");
     }
-    // TODO: Toteuta elokuvan lisäys ja tallennus myöhemmin
-
-    
-
-
 
 }

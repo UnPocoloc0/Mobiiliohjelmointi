@@ -1,8 +1,45 @@
-<ContentPage x:Class="HorrorMovieApp.Views.MovieDetailPage"
-             Title="MovieDetailPage">
-    <VerticalStackLayout>
-        <Button 
-       Text="Peruuta"
-       Command="{Binding CancelCommand}"/>
-    </VerticalStackLayout>
+
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HorrorMovieApp.Views.MovieDetailPage"
+             Title="Valitun elokuvan tiedot">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label 
+                Text="Nimi" FontSize="15" TextColor="Gray"/>
+            <Entry Text="{Binding Movie.Title}" Placeholder="Elokuvan nimi"/>
+
+
+            <Label
+                Text="Ohjaaja" FontSize="15" TextColor="Gray"/>
+            <Entry Text="{Binding Movie.Director}" Placeholder="Ohjaajan nimi"/>
+
+
+
+            <Label Text="Julkaisuvuosi" FontSize="15" TextColor="Gray" />
+            <Entry Text="{Binding Movie.ReleaseYear}" Keyboard="Numeric" />
+
+
+            <Button 
+                Text="Tallenna muutokset"
+                Command="{Binding SaveCommand}"            
+                Margin="0,15,0,0"/>
+           
+
+            <Button 
+                Text="Poista elokuva"
+                Command="{Binding DeleteCommand}"
+                Margin="0,5,0,0"/>
+
+            <Button 
+               Text="Peruuta"
+               Command="{Binding CancelCommand}"
+               Margin="0,5,0,0"/>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

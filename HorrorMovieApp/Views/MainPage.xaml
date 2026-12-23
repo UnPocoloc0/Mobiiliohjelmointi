@@ -5,10 +5,10 @@
              Title="MainPage">
 
     <Grid Padding="20" RowDefinitions="Auto, *">
-        <Label Grid.Row="0"
-               Text="PrototypePage"
+        <!--<Label Grid.Row="0"
+               Text="MainPage"
                FontSize="24"
-               Margin="0,0,0,10" />
+               Margin="0,0,0,10" />-->
 
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Movies}"
