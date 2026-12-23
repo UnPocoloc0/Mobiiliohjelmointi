@@ -1,11 +1,27 @@
-<Shell
+<!--<Shell
     x:Class="HorrorMovieApp.AppShell"
     xmlns:local="clr-namespace:HorrorMovieApp"
-    Title="HorrorMovieApp">
+    Title="HorrorMovieApp">-->
 
-    <ShellContent
+    <!--<ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="MainPage" />-->
+
+    <Shell
+    x:Class="HorrorMovieApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:HorrorMovieApp"
+    xmlns:views="clr-namespace:HorrorMovieApp.Views"
+    Title="HorrorMovieApp">
+
+        <ShellContent 
+        Title="Prototype"
+              ContentTemplate="{DataTemplate views:PrototypePage}"
+              Route="PrototypePage" />
 
 </Shell>
+
+    
+    

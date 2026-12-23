@@ -15,7 +15,7 @@
                         EmptyView="Ei elokuvia saatavilla">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    
+
                     <VerticalStackLayout>
                         <Label Text="{Binding Title}"
                            FontSize="20"
