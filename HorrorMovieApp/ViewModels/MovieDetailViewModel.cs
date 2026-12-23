@@ -34,6 +34,19 @@ public partial class MovieDetailViewModel : ObservableObject
     [RelayCommand]
     private async Task DeleteAsync()
     {
+        if (Movie is null)
+            return;
+
+        bool confirm = await Shell.Current.DisplayAlertAsync(
+            "Poista elokuva",
+            $"Halutako varmasti poistaa elokuvan \"{Movie.Title}\"?", 
+            "Poista",
+            "Peruuta");
+
+        if (!confirm) return;
+            
+        await repository.RemoveAsync(Movie);
+        await Shell.Current.GoToAsync("..");
 
     }
     
