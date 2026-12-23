@@ -51,9 +51,14 @@ ominaisuuksia: reaaliaikainen hakusuodatus ja Master–Detail -rakenne.
   dotnet list HorrorMovieApp/HorrorMovieApp.csproj package
   ```
 
-  # Git
+  # Git-versionhallinta
 
-* Commit kannattaa tehdä ennen asennusta ja sen jälkeen.
+* Commit kannattaa tehdä ennen pakettien asennusta ja sen jälkeen.
+* UI prototyyppien rakentaminen ilman toimivan version rikkomista
+
+```powershell
+git checkout -b ui-prototyping
+```
   ## 4. Päällekkäinen `.gitignore`
 
 * **Ongelma:** Uusi MAUI-template loi oman pienen `.gitignore`-

@@ -1,6 +1,7 @@
 <ContentPage x:Class="HorrorMovieApp.Views.AboutPage"
              Title="AboutPage">
-    <VerticalStackLayout>
+
+    <VerticalStackLayout Padding="20">
         <Button 
            Text="Peruuta"
            Command="{Binding CancelCommand}"/>
