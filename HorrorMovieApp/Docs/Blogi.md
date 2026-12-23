@@ -228,3 +228,98 @@ ctrl + shift + f
 * **Tulos:** Kaikki 15 elokuvaa latautuvat `movies.json`-tiedostosta
   ja piirtyvät päänäkymän `CollectionView`-listaan (otsikko, ohjaaja
   ja valmistumisvuosi).
+
+  Kun työkalut lakkaavat tappelemasta vastaan: ui-prototyping, Shell-navigointi ja CRUD
+
+Pitkän taistelun jälkeen HorrorMovieApp-projektissa koitti se hetki, jota jokainen kehittäjä odottaa:
+käyttöliittymän rakentamisessa alkoi vihdoin olla järkeä. Kun raskain kitka saatiin raivattua pois tieltä, sovelluskehityksestä tuli sujuvaa, melkein käsin kosketeltavaa rakentamista.
+
+Tässä katsaus siihen, mitä ui-prototyping-haarassa saatiin aikaan ennen mergeä päähaaraan (main).
+
+1. "Macmainen" työnkulku Windowsilla: Hot Reload + PowerToys
+
+Isoin yksittäinen oivallus tässä vaiheessa oli Hot Reloadin (<MauiXamlHotReload>Runtime</MauiXamlHotReload>) ja Windowsin ikkunahallinnan (puhelimen mittoihin rajattu 412x915 -ikkuna + PowerToys) yhdistäminen.
+
+Kun muutoksen näkee silmänräpäyksessä ilman jatkuvaa uudelleenkäännöstä, 
+työnkulku alkaa muistuttaa macOS:n Xcode Previews -kokemusta. Energia ei enää kulu odotteluun, 
+vaan itse käyttöliittymän ja logiikan hiomiseen.
+
+2. XAML- ja InitializeComponent-kompastuskivet
+
+Matkan varrella törmättiin tuttuun .NET MAUI -virheeseen:
+
+CS0103: The name 'InitializeComponent' does not exist in the current context
+
+Tällä kertaa syylliseksi paljastuivat pienet, mutta kriittiset yksityiskohdat AppShell.xaml-tiedostossa:
+
+Puuttuva sulkutagi </Shell> esti XML-jäsennintä generoimasta InitializeComponent()-metodia.
+
+local:MainPage osoitti väärään nimiavaruuteen, kun sivun piti olla views:MainPage (HorrorMovieApp.Views).
+
+Hyvä muistisääntö jatkoon: jos InitializeComponent katoaa, syy löytyy lähes aina jostain toisesta XAML-syntaksivirheestä tai nimiavaruudesta.
+
+3. Master–Detail-navigointi ja GoToAsync
+
+Päälistan käyttöliittymää selkeytettiin luopumalla erillisistä muokkaus- ja poistonapeista jokaisen rivin kohdalla. 
+Kun koko elokuvarivi on napautettava (Master–Detail-malli), pääsivu pysyy puhtaana ja siistinä.
+
+Navigointi päälistalta yksityiskohtasivulle (MovieDetailPage) toteutettiin MAUI:n sisäänrakennetulla Shell.Current
+.GoToAsync-metodilla:
+
+await Shell.Current.GoToAsync(nameof(MovieDetailPage), new Dictionary<string, object>
+{
+    { "Movie", movie }
+});
+
+
+Kulissien takana Shell etsii AppShell.xaml.cs:ään rekisteröidyn reitin, luo sivun ja sen ViewModelin DI:n kautta, 
+ja [QueryProperty(nameof(Movie), "Movie")]-attribuutti purkaa Dictionary-kuoresta valitun elokuvan suoraan MovieDetailViewModel.Movie-ominaisuuteen.
+
+4. C4-zoomaus ja CRUD-logiikka (MovieDetailPage)
+
+MovieDetailPage on koko sovelluksen toiminnallinen ydin, sillä se hoitaa tietojen katselun (Read),
+muokkauksen (Update) ja poiston (Delete). Sivu rakennettiin toiminnallisuus edellä C4-mallin mukaisesti:
+ensin isot vastuut (View ↔ ViewModel ↔ Repository) ja sitten vasta koodin yksityiskohdat.
+
+UpdateAsync — Clarity over cleverness
+
+C#:n tavallisessa listassa tai ObservableCollection-kokoelmassa ei ole valmista .Update()-metodia. 
+Sen sijaan, että olisimme ketjuttaneet LINQ-lausekkeita, MovieRepository.UpdateAsync kirjoitettiin mahdollisimman luettavasti perinteisellä for-silmukalla:
+
+public async Task UpdateAsync(HorrorMovie updatedMovie)
+{
+    for (int i = 0; i < Movies.Count; i++)
+    {
+        HorrorMovie currentMovie = Movies[i];
+
+        if (currentMovie.Id == updatedMovie.Id)
+        {
+            Movies[i] = updatedMovie;
+            await SaveAsync();
+            return;
+        }
+    }
+}
+
+
+Kiinteät napit Grid-asettelulla
+
+Kun lomakkeeseen lisättiin kaikki elokuvan kentät (nimi, ohjaaja, vuosi, alagenre, näyttelijät, kuvaus, pituus, pelkokerroin), 
+Tallenna- ja Poista-painikkeet jäivät ScrollView:n alareunan alle piiloon.
+
+Ongelma ratkaistiin käärimällä sivu kaksiriviseen Grid-elementtiin (RowDefinitions="*, Auto"):
+
+Yläosa (*): vieritettävä ScrollView lomakekentille.
+
+Alaosa (Auto): aina näkyvissä olevat toimintopainikkeet (Tallenna muutokset, Poista elokuva vahvistusdialogilla ja Peruuta).
+
+5. Git-siivous ja merge päähaaraan
+
+Ennen mergeä versionhallinnasta siivottiin omat muistiinpanot (HorrorMovieApp/Docs/Leikepoyta.txt), 
+jotka olivat ehtineet seurantaan ennen .gitignore-sääntöä:
+
+git rm --cached -f HorrorMovieApp/Docs/Leikepoyta.txt
+
+
+Lopuksi ui-prototyping-haara yhdistettiin päähaaraan (main). Pienet merge-konfliktit ratkaistiin valitsemalla Accept Incoming Change,
+jotta kaikki uudet toimivat muutokset saatiin turvallisesti päähaaraan.
