@@ -37,4 +37,38 @@ public class MovieRepository
             IsLoaded = true;
        
     }
+
+    public async Task AddAsync(HorrorMovie movie)
+    {
+        Movies.Add(movie);
+        await SaveAsync();
+    }
+
+    public async Task RemoveAsync(HorrorMovie movie)
+    {
+        Movies.Remove(movie);
+        await SaveAsync();
+    }
+
+    public async Task UpdateAsync(HorrorMovie updatedMovie)
+    {
+        for (int i = 0; i < Movies.Count; i++)
+        {
+            HorrorMovie currentMovie = Movies[i];
+
+            if (currentMovie.Id == updatedMovie.Id)
+            {
+                Movies[i] = updatedMovie;
+                await SaveAsync();
+                return;
+            }
+
+
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        await movieService.SaveMoviesAsync(Movies);
+    }
 }

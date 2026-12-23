@@ -1,17 +1,17 @@
 ﻿using HorrorMovieApp.ViewModels;
 
-namespace HorrorMovieApp;
+namespace HorrorMovieApp.Views;
 
 public partial class MainPage : ContentPage
 {
     private readonly MainPageViewModel viewModel;
 
     public MainPage(MainPageViewModel viewModel)
-	{
-		InitializeComponent();
-		this.viewModel = viewModel;
-		BindingContext = viewModel;
-	}
+    {
+        InitializeComponent();
+        this.viewModel = viewModel;
+        BindingContext = viewModel;
+    }
 
 
 
