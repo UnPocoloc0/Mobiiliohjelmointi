@@ -37,4 +37,15 @@ public class MovieRepository
             IsLoaded = true;
        
     }
+
+    public async Task AddAsync(MovieRepository movie)
+    {
+        Movies.Add(movie);
+        await SaveAsync();
+    }
+
+    private async Task SaveAsync()
+    {
+        await movieService.SaveMoviesAsync(Movies);
+    }
 }

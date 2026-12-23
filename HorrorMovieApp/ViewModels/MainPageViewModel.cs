@@ -82,6 +82,13 @@ public partial class MainPageViewModel : ObservableObject
         GoToAsync on .NET MAUI:n valmis sisäänrakennettu metodi, joka kuuluu Shell-luokkaan (Microsoft.Maui.Controls.Shell).
 
         Et ole itse määritellyt sitä missään — käytät sitä staattisen Shell.Current -ominaisuuden kautta, joka osoittaa parhaillaan käynnissä olevaan AppShell-olioon.
+        Se, mikä on sinun itse määrittelemääsi tuossa kutsussa:
+
+        nameof(MovieDetailPage) — sinun oman sivuluokkasi nimi (jonka rekisteröit reitiksi AppShell.xaml.cs:ssä Routing.RegisterRoute-metodilla).
+
+        { "Movie", movie } — sinun keksimäsi avainnimi "Movie" ja välitettävä HorrorMovie-olio.
+
+        Itse GoToAsync-metodi hoitaa kaiken raskaan työn taustalla: etsii reitin, pyytää DI-kontilta uuden sivun ja ViewModelin, välittää parametrit ja animoi siirtymän ruudulle.
          */
         await Shell.Current.GoToAsync(nameof(MovieDetailPage), new Dictionary<string, object>
         {

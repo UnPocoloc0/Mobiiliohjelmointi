@@ -1,69 +1,55 @@
-﻿<contentpage x:class="horrormovieapp.mainpage">
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using HorrorMovieApp.Models;
+using HorrorMovieApp.Services; // tai se nimiavaruus, jossa IMovieRepository on
 
+namespace HorrorMovieApp.ViewModels;
 
-    <grid
-        padding="20"
-        rowdefinitions="auto, *, auto, auto, auto"
-        rowspacing="10">
+[QueryProperty(nameof(Movie), "Movie")]
+public partial class MovieDetailPageViewModel : ObservableObject
+{
+    private readonly IMovieRepository movieRepository;
 
-        <label grid.row="0"
-        text="tietoja horrormovieapp-sovelluksesta"
-        fontsize="30" />
+    [ObservableProperty]
+    private HorrorMovie movie = new();
 
-        <collectionview grid.row="1"
-                        itemssource="{binding movies}"
-                        emptyview="ei elokuvia saatavilla">
-            <collectionview.itemtemplate>
-                <datatemplate>
-                    <grid  columndefinitions="*, auto" columnspacing="66">
-                        
-                        
-            
-                    <verticalstacklayout grid.column="0" spacing="2">
-                        <label text="{binding title}"
-                           fontsize="20"
-                           fontattributes="bold"/>
-                        <label text="{binding director}"
-                           fontsize="20"
-                           textcolor="lightgray"/>
-                        <label text="{binding releaseyear}"
-                           fontsize="20"
-                           textcolor="grey"/>
-                    </verticalstacklayout>
+    public MovieDetailPageViewModel(IMovieRepository movieRepository)
+    {
+        this.movieRepository = movieRepository;
+    }
 
-                    <!--disclosure indicator-->
-                    <label grid.column="1"
-                           text="&#x203a;"
-                           fontsize="26"
-                           textcolor="gray"
-                           margin="0,0,15,0"
-                           verticaloptions="center" />
-                    </grid>
-                    <!--separaattori-->
-                    <boxview heightrequest="1"
-                                 margin="0, 8, 0, 0"
-                                 color="#3a3a3a" />
+    [RelayCommand]
+    private async Task SaveAsync()
+    {
+        if (Movie is null) return;
 
-                </datatemplate>
+        // Päivitä elokuva Repositoryn kautta
+        await movieRepository.UpdateMovieAsync(Movie); // Tarkista oman metodisi nimi
 
-            </collectionview.itemtemplate>
-        </collectionview>
+        // Palaa takaisin päälistalle
+        await Shell.Current.GoToAsync("..");
+    }
 
-        <button grid.row="2"
-                text="tietoja"
-                command="{binding gotoaboutpagecommand}" />
+    [RelayCommand]
+    private async Task DeleteAsync()
+    {
+        if (Movie is null) return;
 
-        <button grid.row="3"
-                text="lisää elokuva"
-                command="{binding gotoaddmoviepagecommand}" />
+        bool confirm = await Shell.Current.DisplayAlert(
+            "Poista elokuva",
+            $"Haluatko varmasti poistaa elokuvan \"{Movie.Title}\"?",
+            "Poista",
+            "Peruuta");
 
-        <button grid.row="4"
-                text="näytä tarkemmat tiedot"
-                command="{binding gotomoviedetailpagecommand}" />
+        if (!confirm) return;
 
+        await movieRepository.DeleteMovieAsync(Movie.Id); // Tarkista oman metodisi nimi
+        await Shell.Current.GoToAsync("..");
+    }
 
-
-
-    </grid>
-
-</contentpage>
+    [RelayCommand]
+    private async Task CancelAsync()
+    {
+        await Shell.Current.GoToAsync("..");
+    }
+}
