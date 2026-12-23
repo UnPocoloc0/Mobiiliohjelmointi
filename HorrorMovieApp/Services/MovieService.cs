@@ -25,6 +25,9 @@ public class MovieService
         WriteIndented = true
     };
 
+    private string DataFilePath =>
+        Path.Combine(FileSystem.AppDataDirectory, FileName);
+
     public async Task<List<HorrorMovie>> GetMoviesAsync()
     {
         using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
@@ -37,7 +40,11 @@ public class MovieService
             jsonSerializerOptions) ?? new List<HorrorMovie>();
     }
 
-    
+    public async Task SaveMoviesAsync(IEnumerable<Movie> movies)
+    {
+        string json = JsonSerializer.Serialize(movies, jsonSerializerOptions);
+        await File.WriteAllTextAsync(DataFilePath, json);
+    }
 
 
 
