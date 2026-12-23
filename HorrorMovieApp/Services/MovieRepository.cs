@@ -38,7 +38,7 @@ public class MovieRepository
        
     }
 
-    public async Task AddAsync(MovieRepository movie)
+    public async Task AddAsync(HorrorMovie movie)
     {
         Movies.Add(movie);
         await SaveAsync();

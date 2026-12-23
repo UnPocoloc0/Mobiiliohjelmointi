@@ -40,7 +40,7 @@ public class MovieService
             jsonSerializerOptions) ?? new List<HorrorMovie>();
     }
 
-    public async Task SaveMoviesAsync(IEnumerable<Movie> movies)
+    public async Task SaveMoviesAsync(IEnumerable<HorrorMovie> movies)
     {
         string json = JsonSerializer.Serialize(movies, jsonSerializerOptions);
         await File.WriteAllTextAsync(DataFilePath, json);
