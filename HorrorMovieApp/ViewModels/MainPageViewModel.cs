@@ -65,10 +65,12 @@ public partial class MainPageViewModel : ObservableObject
         if (movie is null)
             return;
 
-        await Shell.Current.DisplayAlert("Valittu elokuva", $"{movie.Title} ({movie.ReleaseYear})", "OK");
+        //await Shell.Current.DisplayAlert("Valittu elokuva", $"{movie.Title} ({movie.ReleaseYear})", "OK");
+        await Shell.Current.GoToAsync(nameof(MovieDetailPage), new Dictionary<string, object>
+        {
+            { "Movie", movie }
+        });
     }
-
-
 }
 
 
