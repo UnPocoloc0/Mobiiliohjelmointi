@@ -66,6 +66,23 @@ public partial class MainPageViewModel : ObservableObject
             return;
 
         //await Shell.Current.DisplayAlert("Valittu elokuva", $"{movie.Title} ({movie.ReleaseYear})", "OK");
+
+        //Navigoi MovieDetailPage-sivulle ja välittää valitun elokuvan("Movie" - avaimella).
+        // Shell etsii AppShell.xaml.cs:ään rekisteröidyn reitin, luo sivun(ja sen ViewModelin DI:n kautta)
+        // ja asettaa dictionaryn arvon[QueryProperty]-attribuutin avulla suoraan MovieDetailPageViewModel.Movie - ominaisuuteen.
+
+        /*
+         Reitin haku (nameof(MovieDetailPage)): AppShell.xaml.cs:ssä oleva Routing.RegisterRoute(nameof(MovieDetailPage), typeof(MovieDetailPage)) toimii ikään kuin puhelinluettelona — Shell tietää, mikä sivu luodaan, kun sille annetaan kyseinen nimi.
+
+        Datan paketointi (Dictionary): { "Movie", movie } pakkaa napautetun HorrorMovie-olion "kirjekuoreen", jonka päällä lukee tarra "Movie".
+
+        Vastaanotto ([QueryProperty]): Kun MovieDetailPage avautuu, sen ViewModelissa oleva [QueryProperty(nameof(Movie), "Movie")] avaa kuoren, tunnistaa tarran "Movie" ja syöttää olion suoraan kohdesivun Movie-ominaisuuteen.
+
+
+        GoToAsync on .NET MAUI:n valmis sisäänrakennettu metodi, joka kuuluu Shell-luokkaan (Microsoft.Maui.Controls.Shell).
+
+        Et ole itse määritellyt sitä missään — käytät sitä staattisen Shell.Current -ominaisuuden kautta, joka osoittaa parhaillaan käynnissä olevaan AppShell-olioon.
+         */
         await Shell.Current.GoToAsync(nameof(MovieDetailPage), new Dictionary<string, object>
         {
             { "Movie", movie }
