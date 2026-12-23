@@ -59,6 +59,15 @@ public partial class MainPageViewModel : ObservableObject
             msg = $"{ex.Message}";
         }
     }
+    [RelayCommand]
+    private async Task GoToMovieDetailAsync(HorrorMovie movie)
+    {
+        if (movie is null)
+            return;
+
+        await Shell.Current.DisplayAlert("Valittu elokuva", $"{movie.Title} ({movie.ReleaseYear})", "OK");
+    }
+
 
 }
 

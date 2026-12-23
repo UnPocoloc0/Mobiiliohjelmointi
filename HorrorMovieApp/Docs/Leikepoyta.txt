@@ -1,0 +1,69 @@
+﻿<contentpage x:class="horrormovieapp.mainpage">
+
+
+    <grid
+        padding="20"
+        rowdefinitions="auto, *, auto, auto, auto"
+        rowspacing="10">
+
+        <label grid.row="0"
+        text="tietoja horrormovieapp-sovelluksesta"
+        fontsize="30" />
+
+        <collectionview grid.row="1"
+                        itemssource="{binding movies}"
+                        emptyview="ei elokuvia saatavilla">
+            <collectionview.itemtemplate>
+                <datatemplate>
+                    <grid  columndefinitions="*, auto" columnspacing="66">
+                        
+                        
+            
+                    <verticalstacklayout grid.column="0" spacing="2">
+                        <label text="{binding title}"
+                           fontsize="20"
+                           fontattributes="bold"/>
+                        <label text="{binding director}"
+                           fontsize="20"
+                           textcolor="lightgray"/>
+                        <label text="{binding releaseyear}"
+                           fontsize="20"
+                           textcolor="grey"/>
+                    </verticalstacklayout>
+
+                    <!--disclosure indicator-->
+                    <label grid.column="1"
+                           text="&#x203a;"
+                           fontsize="26"
+                           textcolor="gray"
+                           margin="0,0,15,0"
+                           verticaloptions="center" />
+                    </grid>
+                    <!--separaattori-->
+                    <boxview heightrequest="1"
+                                 margin="0, 8, 0, 0"
+                                 color="#3a3a3a" />
+
+                </datatemplate>
+
+            </collectionview.itemtemplate>
+        </collectionview>
+
+        <button grid.row="2"
+                text="tietoja"
+                command="{binding gotoaboutpagecommand}" />
+
+        <button grid.row="3"
+                text="lisää elokuva"
+                command="{binding gotoaddmoviepagecommand}" />
+
+        <button grid.row="4"
+                text="näytä tarkemmat tiedot"
+                command="{binding gotomoviedetailpagecommand}" />
+
+
+
+
+    </grid>
+
+</contentpage>

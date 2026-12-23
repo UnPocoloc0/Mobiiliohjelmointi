@@ -1,27 +1,18 @@
-<!--<Shell
-    x:Class="HorrorMovieApp.AppShell"
-    xmlns:local="clr-namespace:HorrorMovieApp"
-    Title="HorrorMovieApp">-->
+<!--(Jos haluat vielä väliaikaisesti testata PrototypePage:a aloitussivuna, 
+    vaihda vain views:MainPage → views:PrototypePage ja Route="PrototypePage".)-->
 
-    <!--<ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />-->
+<Shell
+x:Class="HorrorMovieApp.AppShell"
+xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+xmlns:local="clr-namespace:HorrorMovieApp"
+xmlns:views="clr-namespace:HorrorMovieApp.Views"
+Title="HorrorMovieApp">
 
-    <Shell
-    x:Class="HorrorMovieApp.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:HorrorMovieApp"
-    xmlns:views="clr-namespace:HorrorMovieApp.Views"
-    Title="HorrorMovieApp">
+    <ShellContent
+    Title="Kauhuelokuvat"
+    ContentTemplate="{DataTemplate views:MainPage}"
+    Route="MainPage" />
 
-        <ShellContent 
-        Title="Prototype"
-              ContentTemplate="{DataTemplate views:PrototypePage}"
-              Route="PrototypePage" />
-
-</Shell>
-
-    
+</Shell>  
     
