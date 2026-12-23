@@ -18,11 +18,18 @@
                     
                     <VerticalStackLayout>
                         <Label Text="{Binding Title}"
-                           FontSize="20"/>
+                           FontSize="20"
+                           FontAttributes="Bold"/>
                         <Label Text="{Binding Director}"
-                           FontSize="20"/>
+                           FontSize="20"
+                           TextColor="LightGray"/>
                         <Label Text="{Binding ReleaseYear}"
-                           FontSize="20" />
+                           FontSize="20"
+                           TextColor="Grey"/>
+
+                        <BoxView HeightRequest="1"
+                                 Margin="0, 8, 0, 0"
+                                 Color="#3A3A3A" />
 
                     </VerticalStackLayout>
                 </DataTemplate>
