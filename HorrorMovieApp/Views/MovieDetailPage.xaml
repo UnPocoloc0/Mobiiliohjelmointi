@@ -8,26 +8,40 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
 
+            <!--Kaikki elokuvan tiedot-->
             <Label 
                 Text="Nimi" FontSize="15" TextColor="Gray"/>
             <Entry Text="{Binding Movie.Title}" Placeholder="Elokuvan nimi"/>
-
 
             <Label
                 Text="Ohjaaja" FontSize="15" TextColor="Gray"/>
             <Entry Text="{Binding Movie.Director}" Placeholder="Ohjaajan nimi"/>
 
-
-
             <Label Text="Julkaisuvuosi" FontSize="15" TextColor="Gray" />
             <Entry Text="{Binding Movie.ReleaseYear}" Keyboard="Numeric" />
 
+            <Label Text="Alagenre" FontSize="15" TextColor="Gray" />
+            <Entry Text="{Binding Movie.SubGenre}" Placeholder="Alagenre" />
 
+            <Label Text="Näyttelijät" FontSize="15" TextColor="Gray" />
+            <Entry Text="{Binding Movie.Cast}" Placeholder="NÄyttelijät" />
+
+            <Label Text="Kuvaus" FontSize="15" TextColor="Gray" />
+            <Entry Text="{Binding Movie.Description}" Placeholder="Kuvaus" />
+
+            <Label Text="Pituus minuutteina" FontSize="15" TextColor="Gray" />
+            <Entry Text="{Binding Movie.DurationMinutes}" Placeholder="Pituus" />
+
+            <Label Text="Pelkokerroin prosentteina" FontSize="15" TextColor="Gray" />
+            <Entry Text="{Binding Movie.ScareRating}" Placeholder="Pelottavuusaste" />
+
+        </VerticalStackLayout>
+
+        <VerticalStackLayout>
             <Button 
                 Text="Tallenna muutokset"
                 Command="{Binding SaveCommand}"            
                 Margin="0,15,0,0"/>
-           
 
             <Button 
                 Text="Poista elokuva"
@@ -41,5 +55,10 @@
 
 
         </VerticalStackLayout>
+
+
+
+
+      
     </ScrollView>
 </ContentPage>
