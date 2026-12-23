@@ -44,6 +44,12 @@ public class MovieRepository
         await SaveAsync();
     }
 
+    public async Task RemoveAsync(HorrorMovie movie)
+    {
+        Movies.Remove(movie);
+        await SaveAsync();
+    }
+
     private async Task SaveAsync()
     {
         await movieService.SaveMoviesAsync(Movies);
