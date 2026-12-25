@@ -71,6 +71,8 @@ public partial class MainPageViewModel : ObservableObject
             { "Movie", movie }
         });
     }
+
+
 }
 
 
