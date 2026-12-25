@@ -27,7 +27,8 @@ public class MovieService
 
     private string DataFilePath =>
         Path.Combine(FileSystem.AppDataDirectory, FileName);
-
+    
+    // TODO: Muokkaa tämä metodi psyvyään tallennukseen
     public async Task<List<HorrorMovie>> GetMoviesAsync()
     {
         using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
@@ -46,8 +47,19 @@ public class MovieService
         await File.WriteAllTextAsync(DataFilePath, json);
     }
 
+    //TODO: Tee alkudatan lukeminen
+    private async Task<List<HorrorMovie>> LoadInitialMoviesAsync()
+    {
+        using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
 
+        using StreamReader reader = new(stream);
+        string json = await reader.ReadToEndAsync();
 
+        return JsonSerializer.Deserialize<List<HorrorMovie>>(
+            json,
+            jsonSerializerOptions) ?? new List<HorrorMovie>();
+
+    }
 }
 
 
