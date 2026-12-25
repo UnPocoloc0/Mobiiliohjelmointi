@@ -43,7 +43,7 @@
 
         </ScrollView>
 
-        <VerticalStackLayout Grid.Row="1" Spacing="8">
+        <VerticalStackLayout Grid.Row="1" Spacing="8" Padding="20,0,20,15">
             <Button 
                 Text="Tallenna muutokset"
                 Command="{Binding SaveCommand}"            
