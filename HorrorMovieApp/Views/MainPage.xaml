@@ -54,7 +54,7 @@
             
             <Button
                 Text="Lisää elokuva"
-                Command="{Binding AddMovieCommand}"
+                Command="{Binding GoToAddMoviePageCommand}"
                 Margin="0,5,0,0"
                 />
             
