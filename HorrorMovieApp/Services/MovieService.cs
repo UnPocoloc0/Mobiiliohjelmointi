@@ -5,17 +5,6 @@ namespace HorrorMovieApp.Services;
 
 public class MovieService
 {
-    /*
-
-    Avaa movies.json-tiedoston sovelluksen paketista (FileSystem.OpenAppPackageFileAsync).
-
-    Lukee tekstin tiedostosta (StreamReader).
-
-    Kääntää JSON-tekstin List<HorrorMovie>-listaksi (JsonSerializer.Deserialize).
-
-    Palauttaa listan (tai tyhjän listan [], jos tiedosto oli tyhjä).
-    */
-
 
     private const string FileName = "movies.json";
 
@@ -25,21 +14,27 @@ public class MovieService
         WriteIndented = true
     };
 
+    // Tässä kopiossa asuu elävä data elokuvista
     private string DataFilePath =>
         Path.Combine(FileSystem.AppDataDirectory, FileName);
     
     // TODO: Muokkaa tämä metodi psyvyään tallennukseen
     public async Task<List<HorrorMovie>> GetMoviesAsync()
     {
-        using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
+        if (!File.Exists(DataFilePath))
+        {
+            List<HorrorMovie> initialMovies = await LoadInitialMoviesAsync();
+                await SaveMoviesAsync(initialMovies);
+        }
 
-        using StreamReader reader = new(stream);
-        string json = await reader.ReadToEndAsync();
+        string json = await File.ReadAllTextAsync(DataFilePath);
 
         return JsonSerializer.Deserialize<List<HorrorMovie>>(
             json,
             jsonSerializerOptions) ?? new List<HorrorMovie>();
+    
     }
+
 
     public async Task SaveMoviesAsync(IEnumerable<HorrorMovie> movies)
     {
@@ -47,7 +42,7 @@ public class MovieService
         await File.WriteAllTextAsync(DataFilePath, json);
     }
 
-    //TODO: Tee alkudatan lukeminen
+    //Tee alkudatan lukeminen, jos tiedostopolkua ei löydy
     private async Task<List<HorrorMovie>> LoadInitialMoviesAsync()
     {
         using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync(FileName);
