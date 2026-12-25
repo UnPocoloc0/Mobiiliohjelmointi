@@ -1,4 +1,4 @@
-# HorrorMovieApp – Projektin kehityspäiväkirja (Osa 1)
+# HorrorMovieApp – Projektin kehityspäiväkirja 
 
 Uusi `.NET MAUI` -projekti, joka rakennetaan `BookDemo`-harjoituksen
 rinnalle samaan solutioniin. Tavoitteena on viedä opittu arkkitehtuuri
@@ -323,3 +323,47 @@ git rm --cached -f HorrorMovieApp/Docs/Leikepoyta.txt
 
 Lopuksi ui-prototyping-haara yhdistettiin päähaaraan (main). Pienet merge-konfliktit ratkaistiin valitsemalla Accept Incoming Change,
 jotta kaikki uudet toimivat muutokset saatiin turvallisesti päähaaraan.
+
+# HorrorMovieApp – Pysyvä tallennus, kokonainen CRUD ja About-näkymän viimeistely
+
+Edellisessä osassa saatiin `MovieDetailPage` ja kehitysympäristö (Hot Reload + ikkunahallinta) rullaamaan sujuvasti. Tässä vaiheessa otettiin seuraava iso harppaus: saatiin koko **CRUD-ketju** toimimaan päästä päähän, ymmärrettiin pysyvän JSON-tallennuksen toimintaperiaate ja viimeisteltiin sovellukseen oma `AboutPage`.
+
+---
+
+## 1. Staattinen siementiedosto vs. elävä tallennustila
+
+Kun `MovieService`-luokka päivitettiin pysyvään tallennukseen, vastaan tuli kiinnostava ja opettavainen havainto: vaikka elokuvia muokattiin tai poistettiin ja muutokset pysyivät tallessa uudelleenkäynnistysten välillä, projektikansiossa oleva `movies.json` säilyi täysin muuttumattomana.
+
+Syy on mobiilialustojen arkkitehtuurissa: sovelluksessa on käytännössä **kaksi eri `movies.json`-tiedostoa**:
+
+* **Staattinen tiedosto (`Resources/Raw/movies.json`):** Asennuspaketin mukana kulkeva lukutilan *siementiedosto* (seed data), eli sovelluksen "tehdasasetukset". Sovellus lukee tämän vain kerran.
+* **Elävä tiedosto (`FileSystem.AppDataDirectory/movies.json`):** Käyttöjärjestelmän sovellukselle varaama oma tallennustila. Ensimmäisellä käynnistyksellä siementiedosto kopioidaan tänne, ja sen jälkeen kaikki lisäykset, muokkaukset ja poistot kirjoitetaan yksinomaan tähän elävään kopioon.
+
+Samalla vastuunjako pysyi puhtaana: `MovieService` hoitaa pelkän levy-I/O:n ja `MovieRepository` huolehtii muistissa olevasta `ObservableCollection`-listasta sekä kutsuu tallennusta jokaisen muutoksen jälkeen.
+
+---
+
+## 2. Koko CRUD-ketju ja XAML-rakenteen uudelleenkäyttö
+
+Pääsivulle (`MainPage.xaml`) lisättiin alalaitaan kiinteä **Lisää elokuva** -painike. Samalla kerrattiin tärkeä `Grid`-asettelun nyrkkisääntö:
+* Yläosaan vieritettävä sisältö ja alaosaan kiinteä painike saadaan määrittämällä **`RowDefinitions="*, Auto"`**.
+* `Grid.Row`-attribuutti toimii vain silloin, kun elementti on suoraan `<Grid>`-tagin lapsena, ei `VerticalStackLayout`:n sisällä.
+
+Uuden elokuvan lisäysnäkymä (`AddMoviePage`) saatiin rakennettua nopeasti kierrättämällä jo valmista `MovieDetailPage`-pohjaa – riitti, että poisto-painike otettiin pois ja sivu kytkettiin uuteen `AddMovieViewModel`-luokkaan.
+
+`AddMovieViewModel`:in kohdalla tuli pari hyvää muistutusta:
+* **Ei `[QueryProperty]`-attribuuttia**, koska lisäysnäkymään ei tuoda olemassa olevaa elokuvaa listalta, vaan alustetaan tyhjä `new HorrorMovie()`.
+* **Hot Reloadin rajat:** C#-rakenteiden, DI-rekisteröintien tai MVVM-attribuuttien muokkaamisen jälkeen Hot Reload ei aina päivitä lähdekoodigeneraattoreita puhtaasti lennossa. Lopulta puhdas pysäytys ja uudelleenkäännös (`F5`) herätti koko `SaveCommand`-ketjun henkiin.
+
+Testidatana toimi suomalainen kulttiklassikko *Kuutamosonaatti 2: Kadunlakaisijat* (Olli Soinio, 1991), jolla varmistettiin sekä lisäys, takaisin navigointi että ääkkösten säilyminen JSON-tallennuksessa.
+
+---
+
+## 3. AboutPage, StringFormat ja asettelun hiominen
+
+Viimeisenä lisäyksenä toteutettiin sovelluksen tiedot näyttävä `AboutPage` omalla `AboutViewModel`:illaan, jossa versionumero luetaan suoraan sovelluksen metadatoista (`AppInfo.Current.VersionString`).
+
+XAML:n puolella vastaan tuli pari näppärää yksityiskohtaa:
+* **Merkkijonojen yhdistäminen:** XAML:ssa ei voi ketjuttaa tekstiä ja `{Binding}`-lauseketta `+`-operaattorilla. Siistein ratkaisu on käyttää **`StringFormat`**-ominaisuutta suoraan sidonnassa:
+  ```xml
+  <Label Text="{Binding VersionNumber, StringFormat='Versio: {0}'}"/>
