@@ -5,9 +5,11 @@
              Title="Pääsivu">
     
     <!--Painike vie vain tarvitsemansa tilan ja lista kaiken muun tilan-->
-    <Grid Padding="20" RowDefinitions="*, Auto">
+    <Grid Padding="20" RowDefinitions="Auto, *, Auto">
 
-        <CollectionView Grid.Row="0"
+        <SearchBar
+            />
+        <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Movies}"
                         EmptyView="Ei elokuvia saatavilla">
             <CollectionView.ItemTemplate>
@@ -50,7 +52,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <VerticalStackLayout  Grid.Row="1">
+        <VerticalStackLayout  Grid.Row="2">
             
             <Button
                 Text="Lisää elokuva"

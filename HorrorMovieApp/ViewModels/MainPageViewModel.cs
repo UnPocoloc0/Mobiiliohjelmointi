@@ -18,6 +18,12 @@ public partial class MainPageViewModel : ObservableObject
     [ObservableProperty]
     private string msg;
 
+    [ObservableProperty]
+    private string searchTxt = string.Empty;
+
+    [ObservableProperty]
+    private ObservableCollection<HorrorMovie> filteredMovies;
+
     public MainPageViewModel(MovieRepository repository)
     {
 
@@ -70,6 +76,48 @@ public partial class MainPageViewModel : ObservableObject
         {
             { "Movie", movie }
         });
+    }
+
+    public void ApplyFilter()
+    {
+        filteredMovies.Clear();
+
+        if (String.IsNullOrWhiteSpace(searchTxt))
+        {
+            foreach (HorrorMovie movie in repository.Movies)
+            {
+                filteredMovies.Add(movie);
+            }
+        }
+
+        foreach (HorrorMovie movie in repository.Movies)
+        {
+            bool titleMatches = false;
+            bool directorMatches = false;
+            bool castMatches = false;
+         
+
+            if (movie.Title != null)
+            {
+                titleMatches = movie.Title.Contains(searchTxt, StringComparison.OrdinalIgnoreCase);
+            }
+            if (movie.Director != null)
+            {
+                directorMatches = movie.Director.Contains(searchTxt, StringComparison.OrdinalIgnoreCase);
+            }
+            if (movie.Cast != null)
+            {
+                castMatches = movie.Cast.Contains(searchTxt, StringComparison.OrdinalIgnoreCase);
+            }
+
+            if (titleMatches || directorMatches || castMatches)
+            {
+                filteredMovies.Add(movie);
+            }
+
+        }
+
+
     }
 
 
