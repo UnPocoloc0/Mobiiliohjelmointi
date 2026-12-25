@@ -8,9 +8,13 @@
     <Grid Padding="20" RowDefinitions="Auto, *, Auto">
 
         <SearchBar
-            />
+            Placeholder="Hae elokuvan nimellä, tai elokuvan ohjaajan nimellä"
+            Text="{Binding SearchText}"/>
+        <!--<CollectionView Grid.Row="1"
+                        ItemsSource="{Binding FilteredMoview}>-->
+            
         <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding Movies}"
+                        ItemsSource="{Binding FilteredMovies}"
                         EmptyView="Ei elokuvia saatavilla">
             <CollectionView.ItemTemplate>
                 <DataTemplate>

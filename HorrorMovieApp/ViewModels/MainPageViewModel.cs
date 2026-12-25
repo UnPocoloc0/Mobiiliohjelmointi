@@ -19,10 +19,10 @@ public partial class MainPageViewModel : ObservableObject
     private string msg;
 
     [ObservableProperty]
-    private string searchTxt = string.Empty;
+    private string searchText = string.Empty;
 
-    [ObservableProperty]
-    private ObservableCollection<HorrorMovie> filteredMovies;
+
+    public ObservableCollection<HorrorMovie> FilteredMovies { get; } = new();
 
     public MainPageViewModel(MovieRepository repository)
     {
@@ -30,6 +30,10 @@ public partial class MainPageViewModel : ObservableObject
         this.repository = repository;
     }
 
+    partial void OnSearchTextChanged(string value)
+    {
+        ApplyFilter();
+    }
 
     [RelayCommand]
     private async Task GoToAboutPageAsync()
@@ -56,6 +60,7 @@ public partial class MainPageViewModel : ObservableObject
         try
         {
             await repository.LoadAsync();
+            ApplyFilter();
             msg = $"Elokuvien määrä: {Movies.Count}";
 
         }
@@ -80,46 +85,41 @@ public partial class MainPageViewModel : ObservableObject
 
     public void ApplyFilter()
     {
-        filteredMovies.Clear();
+        FilteredMovies.Clear();
 
-        if (String.IsNullOrWhiteSpace(searchTxt))
+        if (String.IsNullOrWhiteSpace(SearchText))
         {
             foreach (HorrorMovie movie in repository.Movies)
             {
-                filteredMovies.Add(movie);
+                FilteredMovies.Add(movie);
             }
+            return;
         }
 
+        string search = SearchText.Trim();
         foreach (HorrorMovie movie in repository.Movies)
         {
             bool titleMatches = false;
             bool directorMatches = false;
-            bool castMatches = false;
-         
+          
 
             if (movie.Title != null)
             {
-                titleMatches = movie.Title.Contains(searchTxt, StringComparison.OrdinalIgnoreCase);
+                titleMatches = movie.Title.Contains(search, StringComparison.OrdinalIgnoreCase);
             }
             if (movie.Director != null)
             {
-                directorMatches = movie.Director.Contains(searchTxt, StringComparison.OrdinalIgnoreCase);
+                directorMatches = movie.Director.Contains(search, StringComparison.OrdinalIgnoreCase);
             }
-            if (movie.Cast != null)
-            {
-                castMatches = movie.Cast.Contains(searchTxt, StringComparison.OrdinalIgnoreCase);
-            }
+        
 
-            if (titleMatches || directorMatches || castMatches)
+            if (titleMatches || directorMatches)
             {
-                filteredMovies.Add(movie);
+                FilteredMovies.Add(movie);
             }
 
         }
-
-
     }
-
 
 }
 
