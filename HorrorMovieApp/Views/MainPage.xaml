@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:HorrorMovieApp.ViewModels"
              x:Class="HorrorMovieApp.Views.MainPage"
-             Title="MainPage">
+             Title="Pääsivu">
     
     <!--Painike vie vain tarvitsemansa tilan ja lista kaiken muun tilan-->
     <Grid Padding="20" RowDefinitions="*, Auto">

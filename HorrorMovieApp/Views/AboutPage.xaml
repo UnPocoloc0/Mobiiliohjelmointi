@@ -1,9 +1,28 @@
-<ContentPage x:Class="HorrorMovieApp.Views.AboutPage"
-             Title="AboutPage">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="HorrorMovieApp.Views.AboutPage"
+    Title="Tietoja sovelluksesta">
 
-    <VerticalStackLayout Padding="20">
-        <Button 
-           Text="Peruuta"
-           Command="{Binding CancelCommand}"/>
-    </VerticalStackLayout>
+
+    <Grid RowDefinitions="*, Auto" Padding="20">
+        <VerticalStackLayout>
+        
+            <Label Grid.Row="0"
+                  Text="{Binding AppName, StringFormat='AppName: {0}'}" FontSize="18"
+                   Margin="0,0,0,10"/>
+            <Label Grid.Row="0"
+                   Text="{Binding VersionNumber, StringFormat='Version number: {0}'}" />
+            <Label Grid.Row="0"
+                   Text="{Binding Developer, StringFormat='Developer: {0}'}" />
+            <Label Grid.Row="0"
+                   Text="{Binding Description, StringFormat='Description: {0}'}" 
+                   />
+        </VerticalStackLayout>
+
+        <Button Grid.Row="1"        
+              Text="Peruuta"
+              Command="{Binding CancelCommand}"
+              Margin="0,0,0,40"/>
+    </Grid>
 </ContentPage>

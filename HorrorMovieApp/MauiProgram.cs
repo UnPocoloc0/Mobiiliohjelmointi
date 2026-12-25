@@ -25,14 +25,17 @@ public static class MauiProgram
 		builder.Services.AddSingleton<MovieRepository>();
 		// Määritellään elinkaari
 		builder.Services.AddTransient<AboutPage>();
-		builder.Services.AddTransient<AddMoviePage>();
-		builder.Services.AddTransient<MainPage>();
-		builder.Services.AddTransient<MovieDetailPage>();
+		builder.Services.AddTransient<AboutViewModel>();
 
+		builder.Services.AddTransient<AddMoviePage>();
 		builder.Services.AddTransient<AddMovieViewModel>();
+
+		builder.Services.AddTransient<MainPage>();
 		builder.Services.AddSingleton<MainPageViewModel>();
+
+		builder.Services.AddTransient<MovieDetailPage>();
 		builder.Services.AddSingleton<MovieDetailViewModel>();
-		builder.Services.AddSingleton<AboutViewModel>();
+
 		return builder.Build();
 	}
 }
