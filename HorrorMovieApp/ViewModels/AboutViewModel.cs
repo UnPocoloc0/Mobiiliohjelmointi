@@ -5,6 +5,12 @@ namespace HorrorMovieApp.ViewModels;
 
 public partial class AboutViewModel : ObservableObject 
 {
+    string app = "HorrorMovieApp";
+    double versionNumber = 1.0;
+
+    string developer = "Simo Loikkanen";
+
+    string description = "Mainstream horrow movie collection";
 
     [RelayCommand]
     private async Task CancelAsync()
