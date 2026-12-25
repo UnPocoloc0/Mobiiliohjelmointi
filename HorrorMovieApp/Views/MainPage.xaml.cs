@@ -21,11 +21,4 @@ public partial class MainPage : ContentPage
         base.OnAppearing();
         await viewModel.LoadMoviesAsync();
     }
-    //protected override void OnAppearing()
-    //{
-    //    base.OnAppearing();
-
-
-    //    viewModel.LoadMoviesCommand.Execute(null);
-    //}
 }

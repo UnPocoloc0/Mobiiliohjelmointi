@@ -9,7 +9,7 @@ namespace HorrorMovieApp.ViewModels;
 
 public partial class MainPageViewModel : ObservableObject
 {
-    // TODO: Toteuta elokuvan lisäys ja tallennus myöhemmin
+
 
     private readonly MovieRepository repository;
 
