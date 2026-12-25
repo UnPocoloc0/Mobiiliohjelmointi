@@ -3,14 +3,11 @@
              xmlns:vm="clr-namespace:HorrorMovieApp.ViewModels"
              x:Class="HorrorMovieApp.Views.MainPage"
              Title="MainPage">
+    
+    <!--Painike vie vain tarvitsemansa tilan ja lista kaiken muun tilan-->
+    <Grid Padding="20" RowDefinitions="*, Auto">
 
-    <Grid Padding="20" RowDefinitions="Auto, *">
-        <!--<Label Grid.Row="0"
-               Text="MainPage"
-               FontSize="24"
-               Margin="0,0,0,10" />-->
-
-        <CollectionView Grid.Row="1"
+        <CollectionView Grid.Row="0"
                         ItemsSource="{Binding Movies}"
                         EmptyView="Ei elokuvia saatavilla">
             <CollectionView.ItemTemplate>
@@ -52,6 +49,16 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
+        <VerticalStackLayout  Grid.Row="1">
+            
+            <Button
+                Text="Lisää elokuva"
+                Command="{Binding AddMovieCommand}"
+                Margin="0,5,0,0"
+                />
+            
+        </VerticalStackLayout>
     </Grid>
 
 </ContentPage>
