@@ -22,7 +22,7 @@
             <Entry Text="{Binding Movie.Director}" Placeholder="Ohjaajan nimi"/>
 
             <Label Text="Julkaisuvuosi" FontSize="15" TextColor="Gray" />
-            <Entry Text="{Binding Movie.ReleaseYear}" Keyboard="Numeric" />
+                <Entry Text="{Binding Movie.ReleaseYear}" Placeholder="YYYY" Keyboard="Numeric" />
 
             <Label Text="Alagenre" FontSize="15" TextColor="Gray" />
             <Entry Text="{Binding Movie.SubGenre}" Placeholder="Alagenre" />
@@ -37,7 +37,7 @@
             <Entry Text="{Binding Movie.DurationMinutes}" Placeholder="Pituus" />
 
             <Label Text="Pelkokerroin prosentteina" FontSize="15" TextColor="Gray" />
-            <Entry Text="{Binding Movie.ScareRating}" Placeholder="Pelottavuusaste" />
+                <Entry Text="{Binding Movie.ScareRating}" Placeholder="Pelottavuusaste 0-100" />
 
         </VerticalStackLayout>
 

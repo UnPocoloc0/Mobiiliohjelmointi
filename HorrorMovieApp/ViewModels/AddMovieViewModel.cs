@@ -1,12 +1,36 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using HorrorMovieApp.Services;
+using HorrorMovieApp.Models;
+
 
 namespace HorrorMovieApp.ViewModels;
 
+
 public partial class AddMovieViewModel : ObservableObject
 {
-    // TODO: Toteuta elokuvan lisäys ja tallennus myöhemmin
 
+    private readonly MovieRepository repository;
+    // TODO: Toteuta elokuvan lisäys ja tallennus myöhemmin
+    [ObservableProperty]
+    private HorrorMovie movie = new();
+
+    public AddMovieViewModel(MovieRepository repository)
+    {
+        this.repository = repository;
+    }
+
+    [RelayCommand]
+    private async Task SaveAsync()
+    {
+        if (Movie is null)
+        {
+            return;
+        }
+
+        await repository.AddAsync(Movie);
+        await Shell.Current.GoToAsync("..");
+    }
 
     [RelayCommand]
     private async Task CancelAsync()

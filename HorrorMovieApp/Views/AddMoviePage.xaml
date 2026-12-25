@@ -1,8 +1,57 @@
-<ContentPage x:Class="HorrorMovieApp.Views.AddMoviePage"
-             Title="AddMoviePage">
-    <VerticalStackLayout Padding="20">
-        <Button 
-           Text="Peruuta"
-           Command="{Binding CancelCommand}"/>
-    </VerticalStackLayout>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="HorrorMovieApp.Views.AddMoviePage"
+            Title="Valitun elokuvan tiedot">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <!--Kaikki elokuvan tiedot-->
+                <Label 
+            Text="Nimi" FontSize="15" TextColor="Gray"/>
+                <Entry Text="{Binding Movie.Title}" Placeholder="Elokuvan nimi"/>
+
+                <Label
+            Text="Ohjaaja" FontSize="15" TextColor="Gray"/>
+                <Entry Text="{Binding Movie.Director}" Placeholder="Ohjaajan nimi"/>
+
+                <Label Text="Julkaisuvuosi" FontSize="15" TextColor="Gray" />
+                <Entry Text="{Binding Movie.ReleaseYear}" Placeholder="YYYY" Keyboard="Numeric" />
+
+                <Label Text="Alagenre" FontSize="15" TextColor="Gray" />
+                <Entry Text="{Binding Movie.SubGenre}" Placeholder="Alagenre" />
+
+                <Label Text="Näyttelijät" FontSize="15" TextColor="Gray" />
+                <Entry Text="{Binding Movie.Cast}" Placeholder="Näyttelijät" />
+
+                <Label Text="Kuvaus" FontSize="15" TextColor="Gray" />
+                <Entry Text="{Binding Movie.Description}" Placeholder="Kuvaus" />
+
+                <Label Text="Pituus minuutteina" FontSize="15" TextColor="Gray" />
+                <Entry Text="{Binding Movie.DurationMinutes}" Placeholder="Pituus" />
+
+                <Label Text="Pelkokerroin prosentteina" FontSize="15" TextColor="Gray" />
+                <Entry Text="{Binding Movie.ScareRating}" Placeholder="Pelottavuusaste 0-100" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="8" Padding="20,0,20,15">
+            <Button 
+            Text="Tallenna muutokset"
+            Command="{Binding SaveCommand}"            
+            Margin="0,15,0,0"/>
+
+
+            <Button 
+            Text="Peruuta"
+            Command="{Binding CancelCommand}"
+            Margin="0,5,0,0"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
 </ContentPage>

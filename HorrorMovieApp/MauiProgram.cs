@@ -29,7 +29,7 @@ public static class MauiProgram
 		builder.Services.AddTransient<MainPage>();
 		builder.Services.AddTransient<MovieDetailPage>();
 
-		builder.Services.AddSingleton<AddMovieViewModel>();
+		builder.Services.AddTransient<AddMovieViewModel>();
 		builder.Services.AddSingleton<MainPageViewModel>();
 		builder.Services.AddSingleton<MovieDetailViewModel>();
 		builder.Services.AddSingleton<AboutViewModel>();
