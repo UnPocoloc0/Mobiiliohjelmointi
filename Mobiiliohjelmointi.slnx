@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="BookDemo/BookDemo.csproj" />
+  <Project Path="HelloWorldApp/HelloWorldApp.csproj" />
   <Project Path="HorrorMovieApp/HorrorMovieApp.csproj" />
 </Solution>
